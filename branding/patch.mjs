@@ -199,6 +199,40 @@ step('textos fijos del JS', () => {
   return `${ok}/${total} ficheros`;
 });
 
+// 8b) Título de la página del evento sin « | <organizador>»: Hi.Events monta la pestaña y el og:title como
+//     «(seo_title ?? título) + " | " + organizador.name», en el cliente (minificado) y en el SSR. Se quita solo esa
+//     concatenación; el título del organizador y el de la portada no la llevan y no se tocan. Va después de los
+//     textos fijos (que reescriben estos mismos ficheros desde su copia prístina) y antes de las versiones contra la
+//     caché, para que el ?v= del cliente recoja el cambio. Base de cada fichero: si un paso anterior ya lo escribió en
+//     este arranque (mtime posterior al inicio del proceso), su contenido actual; si no, la copia prístina. Así es
+//     idempotente con «docker restart» y con contenedor nuevo. Si no aparece en ningún fichero, avisa y sigue.
+const TITULO_ORG = new RegExp(
+  String.raw`\s*\+\s*(["'\x60]) \| \1\s*\+\s*` +
+  String.raw`(?:\(\(([\w$]+)\s*=\s*[\w$.]+\.organizer\)\s*==\s*null\s*\?\s*void 0\s*:\s*\2\.name\)` +
+  String.raw`|\([\w$.]+\.organizer\?\.name\)|[\w$.]+\.organizer\?\.name)`, 'g');
+step('título del evento sin organizador', () => {
+  const cuenta = { client: 0, server: 0 }; const ficheros = [];
+  for (const lado of ['client', 'server']) {
+    const d = path.join(FE, lado, 'assets');
+    if (!fs.existsSync(d)) continue;
+    for (const n of fs.readdirSync(d)) {
+      if (!/\.m?js$/.test(n)) continue;
+      const f = path.join(d, n);
+      const tocado = fs.existsSync(f + '.utopia-orig') && fs.statSync(f).mtimeMs >= performance.timeOrigin;
+      const base = tocado ? fs.readFileSync(f, 'utf-8') : fs.readFileSync(fs.existsSync(f + '.utopia-orig') ? f + '.utopia-orig' : f, 'utf-8');
+      const c = (base.match(TITULO_ORG) || []).length;
+      if (!c) continue;
+      if (!tocado) pristine(f);
+      fs.writeFileSync(f, base.replace(TITULO_ORG, ''));
+      cuenta[lado] += c; ficheros.push(`${lado}/${n}×${c}`);
+    }
+  }
+  const total = cuenta.client + cuenta.server;
+  if (!total) throw new Error('no encuentro « | organizador» en el título del evento (¿cambió la imagen?), se deja el de la imagen');
+  if (!cuenta.client || !cuenta.server) throw new Error(`solo en ${cuenta.client ? 'el cliente' : 'el servidor'}: ${ficheros.join(', ')}`);
+  return `${total} apariciones (${ficheros.join(', ')})`;
+});
+
 // 9) Caché de los navegadores: los .js de /assets/ llevan el mismo nombre aunque los cambiemos y el
 //    servidor no manda Cache-Control, así que un navegador que ya los tenía seguía usando la versión vieja durante
 //    horas (y React avisaba de textos distintos). Para cada .js del cliente que hemos tocado (los que tienen copia

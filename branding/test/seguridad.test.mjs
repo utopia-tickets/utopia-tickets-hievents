@@ -87,6 +87,10 @@ test('páginas propias: canónica absoluta propia, y el sitemap lista justo las 
     assert.match(meta(h, /<meta property="og:image" content="([^"]+)">/) || '', /^https:\/\//, `og:image absoluta en ${relative(PUB, f)}`);
     if ((meta(h, /<meta name="robots" content="([^"]+)">/) || '').startsWith('index')) indexables.push(canon);
   }
+  // La portada (public/inicio/index.html, servida en «/») también va en el sitemap propio.
+  const portada = readFileSync(join(PUB, 'inicio/index.html'), 'utf8');
+  assert.equal(meta(portada, /<link rel="canonical" href="([^"]+)">/), `${SITIO}/`, 'canónica de la portada');
+  if ((meta(portada, /<meta name="robots" content="([^"]+)">/) || '').startsWith('index')) indexables.push(`${SITIO}/`);
   assert.deepEqual([...locs].sort(), indexables.sort(), 'el sitemap tiene que listar justo las páginas indexables');
   for (const s of ['sitemap.xml', 'robots.txt']) assert.doesNotMatch(readFileSync(join(PUB, s), 'utf8'), /security\.txt|404\.html|\/versiones\//, `${s} no lista security.txt, la 404 ni las copias`);
 });

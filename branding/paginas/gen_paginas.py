@@ -28,6 +28,10 @@ BORRADOR = os.environ.get('BORRADOR', '1') != '0'
 REPO_PUBLICO = os.environ.get('REPO_PUBLICO', '0') == '1'
 SITIO = os.environ.get('SITIO', 'https://tickets.utopiabooking.com').rstrip('/')
 REPO_URL = 'https://github.com/utopia-tickets/utopia-tickets-hievents'
+# Imagen de previsualización de enlaces (WhatsApp y redes sociales): 1200×630, opaca. El nombre lleva la
+# versión: si se cambia la imagen, se sube con otro nombre (…-v2.jpg) para que las apps no sirvan la vieja de su caché.
+OG_IMAGEN = '/utopia/og/og-utopia-tickets-v1.jpg'
+OG_IMAGEN_ALT = 'Utopia Tickets: tus entradas de concierto. Conciertos, giras y fiestas.'
 ORG_URL = C.ORG_URL
 
 NAV = [
@@ -83,14 +87,24 @@ def page(path, title, body, desc, current=None, lead=None, meta=True, toc=None, 
 <meta name="description" content="{html.escape(desc)}">
 {canonhtml}<meta property="og:title" content="{html.escape(title)} · Utopia Tickets">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="{SITIO}/utopia/logo/utopia-tickets-positivo-1200.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Utopia Tickets">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="{SITIO}{OG_IMAGEN}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{html.escape(OG_IMAGEN_ALT)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITIO}{OG_IMAGEN}">
+<meta name="twitter:image:alt" content="{html.escape(OG_IMAGEN_ALT)}">
 <link rel="icon" href="/utopia/favicon/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/utopia/legal/legal.css?v={C.VERSION}">
 </head>
 <body class="{kind}">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="top">
-  <a class="brand" href="{ORG_URL}" aria-label="Utopia Tickets, ir a los eventos"><img src="/utopia/logo/utopia-tickets-horizontal-negativo.svg" alt="Utopia Tickets" width="176" height="37"></a>
+  <a class="brand" href="{ORG_URL}" aria-label="Utopia Tickets, inicio"><img src="/utopia/logo/utopia-tickets-horizontal-negativo.svg" alt="Utopia Tickets" width="176" height="37"></a>
   <nav class="mainnav" aria-label="Principal">
 {nav}
   </nav>
@@ -157,7 +171,7 @@ ERROR_404 = dict(
     body=f'''<p>Puede que el enlace esté mal escrito o que la página ya no exista. Desde aquí puedes seguir:</p>
 <ul>
 <li><a href="/">Inicio de Utopia Tickets</a></li>
-<li><a href="{ORG_URL}">Eventos a la venta</a></li>
+<li><a href="{ORG_URL}#eventos">Eventos a la venta</a></li>
 <li><a href="/utopia/ayuda/">Ayuda para compradores</a></li>
 <li><a href="/utopia/legal/">Información legal</a></li>
 </ul>
@@ -166,9 +180,12 @@ ERROR_404 = dict(
 
 
 def sitemap(specs):
-    """/utopia/sitemap.xml: solo las páginas indexables (las de la canónica), sin la 404 ni legal/versiones/."""
+    """/utopia/sitemap.xml: la portada y las páginas indexables (las de la canónica), sin la 404 ni legal/versiones/."""
     urls = [url_publica(s['path']) for s in specs
             if s.get('canonical', True) and not BORRADOR and not s.get('robots')]
+    # La portada («/», public/inicio/index.html, a mano) no sale de contenido.py: se añade la primera.
+    if not BORRADOR:
+        urls.insert(0, SITIO + '/')
     filas = '\n'.join(f'  <url><loc>{html.escape(u)}</loc></url>' for u in urls)
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + (filas + '\n' if filas else '') + '</urlset>\n')

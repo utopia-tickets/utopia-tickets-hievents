@@ -111,10 +111,7 @@
     estado.className = 'vacio';
     estado.innerHTML = '';
     estado.appendChild(el('strong', null, 'No hemos podido cargar los eventos.'));
-    var p = el('p', null, 'Vuelve a intentarlo en un momento o ');
-    var a = el('a', null, 'mira la página de Utopia'); a.href = '/events/1/utopia';
-    p.appendChild(a); p.appendChild(document.createTextNode('.'));
-    estado.appendChild(p);
+    estado.appendChild(el('p', null, 'Vuelve a intentarlo en un momento.'));
   }
 
   if (!ids.length || !window.fetch) { fallo(); return; }

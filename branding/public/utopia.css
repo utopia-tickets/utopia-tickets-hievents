@@ -182,3 +182,10 @@ h2[class*="_sectionTitle_"], .hi-product-category-title {
 [class*="_paymentMethodTab_"][class*="_active_"], [class*="_paymentMethodTab_"][class*="_active_"] > span { color: var(--utopia-teal-ink) !important; }
 [class*="_countdown_"] { color: var(--utopia-teal-ink) !important; }
 :root { --mantine-color-error: #C92A2A !important; }
+
+/* Portada en banner sin tamaño conocido (Hi.Events guarda width/height null en las subidas sin procesar,
+   y entonces no pone data-sized ni --cover-ratio): la página saltaba al cargar la imagen (CLS 0,156 en el organizador).
+   Se reserva un hueco 16:5 (el de la portada del Organizador Utopia, 1600×500) y la imagen lo llena recortada, igual
+   que hace Hi.Events con las portadas en banner que sí tienen tamaño. Con data-sized manda la regla de Hi.Events. */
+[class*="_cover_"][data-variant="banner"]:not([data-sized]) { aspect-ratio: 16 / 5; max-height: min(420px, 50vh); }
+[class*="_cover_"][data-variant="banner"]:not([data-sized]) [class*="_coverImage_"] { height: 100%; max-height: none; object-fit: cover; }

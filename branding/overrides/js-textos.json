@@ -139,7 +139,7 @@
       ]
     },
     {
-      "nombre": "título por defecto de la página del organizador («<nombre> - Events»)",
+      "nombre": "título por defecto de la página del organizador («<nombre> - Events») · y imagen OG por defecto del organizador sin portada ni logo (solo el HTML del servidor, que es el que leen WhatsApp y las redes sociales)",
       "ficheros": [
         {
           "ruta": "frontend/dist/client/assets/index-CIqUOqhH.js",
@@ -147,7 +147,19 @@
         },
         {
           "ruta": "frontend/dist/server/assets/index-ReUmvjC_.js",
-          "sha256": "60aacdb0d1beec827452e2d1e2d916d6dabb6e230e521626b9a1e9165217db52"
+          "sha256": "60aacdb0d1beec827452e2d1e2d916d6dabb6e230e521626b9a1e9165217db52",
+          "cambios": [
+            [
+              "} - Events`",
+              "} · Eventos`",
+              1
+            ],
+            [
+              "  const image = coverImage || logoImage;\n  const url = organizerHomepageUrl(organizer);\n",
+              "  const url = organizerHomepageUrl(organizer);\n  const image = coverImage || logoImage || (() => { try { return new URL(\"/utopia/og/og-utopia-tickets-v1.jpg\", url).href; } catch (e) { return void 0; } })();\n",
+              1
+            ]
+          ]
         }
       ],
       "cambios": [
@@ -380,6 +392,26 @@
               "!!V(\"VITE_TOS_URL\")&&t.jsx(\"p\",{className:r.tosNotice,children:t.jsx(Je,{id:\"DFqasq\",values:{0:V(\"VITE_APP_NAME\",\"Hi.Events\")},components:{0:t.jsx(\"a\",{href:V(\"VITE_TOS_URL\",\"https://hi.events/terms-of-service\"),target:\"_blank\",rel:\"noopener noreferrer\"})}})})",
               "!!V(\"VITE_TOS_URL\")&&t.jsx(\"p\",{className:r.tosNotice,children:t.jsx(Je,{id:\"DFqasq\",values:{0:V(\"VITE_APP_NAME\",\"Hi.Events\")},components:{0:t.jsx(\"a\",{href:V(\"VITE_TOS_URL\",\"https://hi.events/terms-of-service\"),target:\"_blank\",rel:\"noopener noreferrer\"})}})}),t.jsxs(\"nav\",{className:\"utopia-pie-legal\",\"aria-label\":\"Información legal\",children:[t.jsx(\"a\",{href:\"/utopia/legal/aviso-legal.html\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"Aviso legal\"}),t.jsx(\"a\",{href:\"/utopia/legal/condiciones-de-compra.html\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"Condiciones de compra\"}),t.jsx(\"a\",{href:\"/utopia/legal/privacidad.html\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"Privacidad\"}),t.jsx(\"a\",{href:\"/utopia/legal/cookies.html\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"Cookies\"}),t.jsx(\"a\",{href:\"/utopia/legal/condiciones-de-compra.html#reclamaciones\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"Hojas de reclamaciones\"}),t.jsx(\"a\",{href:\"/utopia/ayuda/\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"Ayuda y contacto\"})]})",
               1
+            ],
+            [
+              "...a.getInputProps(\"order.first_name\")",
+              "autoComplete:\"given-name\",...a.getInputProps(\"order.first_name\")",
+              1
+            ],
+            [
+              "...a.getInputProps(\"order.last_name\")",
+              "autoComplete:\"family-name\",...a.getInputProps(\"order.last_name\")",
+              1
+            ],
+            [
+              "...a.getInputProps(\"order.email\")",
+              "autoComplete:\"email\",...a.getInputProps(\"order.email\")",
+              1
+            ],
+            [
+              "...a.getInputProps(\"order.email_confirmation\")",
+              "autoComplete:\"email\",...a.getInputProps(\"order.email_confirmation\")",
+              1
             ]
           ]
         },
@@ -390,6 +422,26 @@
             [
               "!!getConfig(\"VITE_TOS_URL\") && /* @__PURE__ */ jsx(\"p\", {\n              className: classes.tosNotice,\n              children: /* @__PURE__ */ jsx(Trans, {\n                id: \"DFqasq\",\n                values: {\n                  0: getConfig(\"VITE_APP_NAME\", \"Hi.Events\")\n                },\n                components: {\n                  0: /* @__PURE__ */ jsx(\"a\", {\n                    href: getConfig(\"VITE_TOS_URL\", \"https://hi.events/terms-of-service\"),\n                    target: \"_blank\",\n                    rel: \"noopener noreferrer\"\n                  })\n                }\n              })\n            })",
               "!!getConfig(\"VITE_TOS_URL\") && /* @__PURE__ */ jsx(\"p\", {\n              className: classes.tosNotice,\n              children: /* @__PURE__ */ jsx(Trans, {\n                id: \"DFqasq\",\n                values: {\n                  0: getConfig(\"VITE_APP_NAME\", \"Hi.Events\")\n                },\n                components: {\n                  0: /* @__PURE__ */ jsx(\"a\", {\n                    href: getConfig(\"VITE_TOS_URL\", \"https://hi.events/terms-of-service\"),\n                    target: \"_blank\",\n                    rel: \"noopener noreferrer\"\n                  })\n                }\n              })\n            }),jsxs(\"nav\",{className:\"utopia-pie-legal\",\"aria-label\":\"Información legal\",children:[jsx(\"a\",{href:\"/utopia/legal/aviso-legal.html\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"Aviso legal\"}),jsx(\"a\",{href:\"/utopia/legal/condiciones-de-compra.html\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"Condiciones de compra\"}),jsx(\"a\",{href:\"/utopia/legal/privacidad.html\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"Privacidad\"}),jsx(\"a\",{href:\"/utopia/legal/cookies.html\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"Cookies\"}),jsx(\"a\",{href:\"/utopia/legal/condiciones-de-compra.html#reclamaciones\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"Hojas de reclamaciones\"}),jsx(\"a\",{href:\"/utopia/ayuda/\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"Ayuda y contacto\"})]})",
+              1
+            ],
+            [
+              "...form.getInputProps(\"order.first_name\")",
+              "autoComplete: \"given-name\",\n                  ...form.getInputProps(\"order.first_name\")",
+              1
+            ],
+            [
+              "...form.getInputProps(\"order.last_name\")",
+              "autoComplete: \"family-name\",\n                  ...form.getInputProps(\"order.last_name\")",
+              1
+            ],
+            [
+              "...form.getInputProps(\"order.email\")",
+              "autoComplete: \"email\",\n                  ...form.getInputProps(\"order.email\")",
+              1
+            ],
+            [
+              "...form.getInputProps(\"order.email_confirmation\")",
+              "autoComplete: \"email\",\n                  ...form.getInputProps(\"order.email_confirmation\")",
               1
             ]
           ]
@@ -417,8 +469,189 @@
           ]
         }
       ]
+    },
+    {
+      "nombre": "imagen OG por defecto del evento sin portada (/utopia/og/og-utopia-tickets-v1.jpg; solo el HTML del servidor)",
+      "ficheros": [
+        {
+          "ruta": "frontend/dist/server/assets/index-BFzkTHa0.js",
+          "sha256": "f504baa2eabcbb98a88a22d8187cf67cf96b45ec2b00bfa2ee87ee7c0b070b21",
+          "cambios": [
+            [
+              "  const image = eventCoverImageUrl(event);\n  const url = eventHomepageUrl(event);\n",
+              "  const url = eventHomepageUrl(event);\n  const image = eventCoverImageUrl(event) || (() => { try { return new URL(\"/utopia/og/og-utopia-tickets-v1.jpg\", url).href; } catch (e) { return void 0; } })();\n",
+              1
+            ],
+            [
+              "  const providedDescription = (eventSettings == null ? void 0 : eventSettings.seo_description) ?? event.description_preview;\n",
+              "  const providedDescription = (_utopiaD => typeof _utopiaD === \"string\" ? _utopiaD.replace(/&(amp|lt|gt|quot|apos|nbsp|#39|#x27|#34);/gi, (m, k) => ({ amp: \"&\", lt: \"<\", gt: \">\", quot: '\"', apos: \"'\", nbsp: \" \", \"#39\": \"'\", \"#x27\": \"'\", \"#34\": '\"' })[k.toLowerCase()]) : _utopiaD)((eventSettings == null ? void 0 : eventSettings.seo_description) ?? event.description_preview);\n",
+              1
+            ],
+            [
+              "  const startDate = utcToTz(new Date(seriesStartDate), event.timezone);\n  const endDate = seriesEndDate ? utcToTz(new Date(seriesEndDate), event.timezone) : void 0;\n",
+              "  const startDate = seriesStartDate ? toEventLocal(seriesStartDate, event.timezone).format() : void 0;\n  const endDate = seriesEndDate ? toEventLocal(seriesEndDate, event.timezone).format() : void 0;\n",
+              1
+            ],
+            [
+              "    \"@type\": \"http://schema.org/PostalAddress\",",
+              "    \"@type\": \"PostalAddress\",",
+              1
+            ],
+            [
+              "Object.keys(address).forEach((key) => address[key] === void 0 && delete address[key]);",
+              "Object.keys(address).forEach((key) => (address[key] == null || address[key] === \"\") && delete address[key]);",
+              1
+            ],
+            [
+              "    \"@type\": \"http://schema.org/GeoCoordinates\",",
+              "    \"@type\": \"GeoCoordinates\",",
+              1
+            ],
+            [
+              "    \"@type\": \"http://schema.org/Place\",",
+              "    \"@type\": \"Place\",",
+              1
+            ],
+            [
+              "    \"@context\": \"http://schema.org\",\n    \"@type\": \"http://schema.org/Event\",\n    name: title2,\n",
+              "    \"@context\": \"https://schema.org\",\n    \"@type\": MUSIC_CATEGORIES.includes(event.category ?? \"\") ? \"MusicEvent\" : \"Event\",\n    name: event.title,\n",
+              1
+            ],
+            [
+              "    description: description2,\n    keywords,\n    organizer: {\n      \"@type\": \"http://schema.org/Organization\",\n      name: (_j = event.organizer) == null ? void 0 : _j.name,\n      url: (_k = event.organizer) == null ? void 0 : _k.website\n    },\n",
+              "    description: description2,\n    ...keywords ? { keywords } : {},\n    organizer: {\n      \"@type\": \"Organization\",\n      name: (_j = event.organizer) == null ? void 0 : _j.name,\n      ...((_k = event.organizer) == null ? void 0 : _k.website) ? { url: _k.website } : {}\n    },\n",
+              1
+            ],
+            [
+              "    currency: event.currency,\n    offers:",
+              "    offers:",
+              1
+            ],
+            [
+              "        \"@type\": \"http://schema.org/Offer\",",
+              "        \"@type\": \"Offer\",",
+              1
+            ],
+            [
+              "        price: (_b2 = (_a2 = product == null ? void 0 : product.prices) == null ? void 0 : _a2[0]) == null ? void 0 : _b2.price,\n        priceCurrency: event.currency,\n        validFrom: startDate,\n",
+              "        price: (_b2 = (_a2 = product == null ? void 0 : product.prices) == null ? void 0 : _a2[0]) == null ? void 0 : _b2.price_including_taxes_and_fees ?? _b2.price,\n        priceCurrency: event.currency,\n        ...(product == null ? void 0 : product.sale_start_date) || (_b2 == null ? void 0 : _b2.sale_start_date) ? { validFrom: toEventLocal((product == null ? void 0 : product.sale_start_date) || _b2.sale_start_date, event.timezone).format() } : {},\n",
+              1
+            ],
+            [
+              "\"http://schema.org/InStock\" : \"http://schema.org/SoldOut\"",
+              "\"https://schema.org/InStock\" : \"https://schema.org/SoldOut\"",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "datos del evento para Google en el cliente (JSON-LD tras hidratar), noindex y 404 de verdad en «organizador no encontrado» y «evento no disponible» (GenericErrorPage + frontend/server.js). Las partes del SSR del evento y del formulario del comprador van en las entradas de sus ficheros, más arriba",
+      "ficheros": [
+        {
+          "ruta": "frontend/dist/client/assets/index-BjMQdjB0.js",
+          "sha256": "8b046e9d04f09a44041309426d65bbefa5becc2258f19b820839bad864563152",
+          "cambios": [
+            [
+              "m=(o==null?void 0:o.seo_description)??s.description_preview,",
+              "m=(Uz=>typeof Uz==\"string\"?Uz.replace(/&(amp|lt|gt|quot|apos|nbsp|#39|#x27|#34);/gi,(z,k)=>({amp:\"&\",lt:\"<\",gt:\">\",quot:'\"',apos:\"'\",nbsp:\" \",\"#39\":\"'\",\"#x27\":\"'\",\"#34\":'\"'})[k.toLowerCase()]):Uz)((o==null?void 0:o.seo_description)??s.description_preview),",
+              1
+            ],
+            [
+              "x=Oe(new Date(b),s.timezone),f=h?Oe(new Date(h),s.timezone):void 0,",
+              "x=b?De(b,s.timezone).format():void 0,f=h?De(h,s.timezone).format():void 0,",
+              1
+            ],
+            [
+              "\"@type\":\"http://schema.org/PostalAddress\"",
+              "\"@type\":\"PostalAddress\"",
+              1
+            ],
+            [
+              "a&&Object.keys(a).forEach(T=>a[T]===void 0&&delete a[T])",
+              "a&&Object.keys(a).forEach(T=>(a[T]==null||a[T]===\"\")&&delete a[T])",
+              1
+            ],
+            [
+              "\"@type\":\"http://schema.org/GeoCoordinates\"",
+              "\"@type\":\"GeoCoordinates\"",
+              1
+            ],
+            [
+              "\"@type\":\"http://schema.org/Place\"",
+              "\"@type\":\"Place\"",
+              1
+            ],
+            [
+              "W={\"@context\":\"http://schema.org\",\"@type\":\"http://schema.org/Event\",name:i,",
+              "W={\"@context\":\"https://schema.org\",\"@type\":[\"MUSIC\",\"FESTIVAL\",\"NIGHTLIFE\"].includes(s.category??\"\")?\"MusicEvent\":\"Event\",name:s.title,",
+              1
+            ],
+            [
+              "description:I,keywords:u,organizer:{\"@type\":\"http://schema.org/Organization\",name:($=s.organizer)==null?void 0:$.name,url:(S=s.organizer)==null?void 0:S.website},",
+              "description:I,...u?{keywords:u}:{},organizer:{\"@type\":\"Organization\",name:($=s.organizer)==null?void 0:$.name,...(S=s.organizer)!=null&&S.website?{url:S.website}:{}},",
+              1
+            ],
+            [
+              "currency:s.currency,offers:",
+              "offers:",
+              1
+            ],
+            [
+              "\"@type\":\"http://schema.org/Offer\"",
+              "\"@type\":\"Offer\"",
+              1
+            ],
+            [
+              "price:(Z=(D=T==null?void 0:T.prices)==null?void 0:D[0])==null?void 0:Z.price,priceCurrency:s.currency,validFrom:x,",
+              "price:(Z=(D=T==null?void 0:T.prices)==null?void 0:D[0])==null?void 0:Z.price_including_taxes_and_fees??Z.price,priceCurrency:s.currency,...(T!=null&&T.sale_start_date||Z!=null&&Z.sale_start_date)?{validFrom:De(T!=null&&T.sale_start_date||Z.sale_start_date,s.timezone).format()}:{},",
+              1
+            ],
+            [
+              "\"http://schema.org/InStock\":\"http://schema.org/SoldOut\"",
+              "\"https://schema.org/InStock\":\"https://schema.org/SoldOut\"",
+              1
+            ]
+          ]
+        },
+        {
+          "ruta": "frontend/dist/server/assets/index-CnECRYfW.js",
+          "sha256": "bee623ed363a009faa346621c144f647aab8f3778ad57c88d4dbcc4444a6fb46",
+          "cambios": [
+            [
+              "        meta: [\n          {\n            name: \"description\",\n            content: metaDescription || description2\n          }\n        ]",
+              "        meta: [\n          {\n            name: \"description\",\n            content: metaDescription || description2\n          },\n          {\n            name: \"robots\",\n            content: \"noindex\"\n          }\n        ]",
+              1
+            ]
+          ]
+        },
+        {
+          "ruta": "frontend/dist/client/assets/index-DrXRXqsy.js",
+          "sha256": "8af05cf97c3e6be905ca06668df5d867ca91f602181d8d79e6bcfb34bab3d805",
+          "cambios": [
+            [
+              "meta:[{name:\"description\",content:l||o}]",
+              "meta:[{name:\"description\",content:l||o},{name:\"robots\",content:\"noindex\"}]",
+              1
+            ]
+          ]
+        },
+        {
+          "ruta": "frontend/server.js",
+          "sha256": "77e0e9c42a6633be2f18d01b14d1dc5c130920db3cb97b83ff036b6cdd600178",
+          "cambios": [
+            [
+              "            res.setHeader(\"Content-Type\", \"text/html\");\n            return res.status(statusCode || 200).end(html);",
+              "            res.setHeader(\"Content-Type\", \"text/html\");\n            // Utopia Tickets (nov-2026): las páginas públicas de «organizador no encontrado» y «evento no disponible»\n            // (GenericErrorPage, que la marca marca con <meta name=\"robots\" content=\"noindex\">) salían con 200.\n            // Salen con 404 de verdad, para que Google no las indexe como páginas vacías (soft 404).\n            const utopiaNoEncontrado = (!statusCode || statusCode === 200)\n                && /^\\/(event|events|e|organizer|organizers)\\//.test(requestPathOf(req))\n                && /<meta\\b[^>]*\\bname=\"robots\"[^>]*\\bcontent=\"noindex\"/.test(helmetHtml);\n            return res.status(utopiaNoEncontrado ? 404 : (statusCode || 200)).end(html);",
+              1
+            ]
+          ]
+        }
+      ]
     }
   ],
   "_comentario_alta": "el grupo 4 añade en el registro (cliente y SSR) la casilla obligatoria «He leído y acepto las condiciones para promotores y la política de privacidad», que se envía como utopia_acepta_condiciones; el backend (overrides/CreateAccountRequest.php) la exige.",
-  "_comentario_pie_legal": "el pie legal (aviso legal, privacidad, cookies y ayuda y contacto) en la página del organizador y del evento, el pago, el acceso y el alta. Mismo orden y textos que el pie de /utopia/*; estilos en public/utopia.css (.utopia-pie-legal). Si una versión nueva cambia estos ficheros, el pie vuelve al de la imagen (solo privacidad y condiciones) y patch.mjs avisa: rehacer el cambio sobre el original nuevo."
+  "_comentario_pie_legal": "el pie legal (aviso legal, privacidad, cookies y ayuda y contacto) en la página del organizador y del evento, el pago, el acceso y el alta. Mismo orden y textos que el pie de /utopia/*; estilos en public/utopia.css (.utopia-pie-legal). Si una versión nueva cambia estos ficheros, el pie vuelve al de la imagen (solo privacidad y condiciones) y patch.mjs avisa: rehacer el cambio sobre el original nuevo.",
+  "_comentario_buscadores": "Buscadores y datos del evento. JSON-LD del evento en el SSR (index-BFzkTHa0.js) y en el cliente (index-BjMQdjB0.js), que Google lee tras ejecutar el JS: @context https y @type corto (MusicEvent si la categoría es de música), name sin « | organizador», fechas con zona (+01:00), price con gastos (price_including_taxes_and_fees), validFrom solo si hay inicio de venta, sin null ni «currency» suelto, y la descripción sin entidades HTML (el «Meet&amp;amp;Greet» de og:description y del JSON-LD). GenericErrorPage (SSR y cliente) lleva <meta name=\"robots\" content=\"noindex\">, y frontend/server.js responde 404 cuando una página pública /event(s)/… la lleva. El formulario del comprador lleva autocomplete given-name, family-name y email. Al quitar ficheros de esta lista, ojo con la trampa que explica el README (devolverlos desde *.utopia-orig)."
 }

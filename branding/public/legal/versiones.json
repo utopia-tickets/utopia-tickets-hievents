@@ -3,27 +3,27 @@
  "documentos": {
   "condiciones-promotores": {
    "version": "2026-11-26",
-   "sha256": "fcedfff58971955d417053a7f265954a41f93853f6107b39e82957ab56cc8384",
+   "sha256": "5d405654dabb9aa47ce169de99bb7026aebfbaaae337c9bdafd3b08d1817e44c",
    "url": "/utopia/legal/condiciones-promotores.html",
-   "copia": "/utopia/legal/versiones/condiciones-promotores-2026-11-26-fcedfff58971.html"
+   "copia": "/utopia/legal/versiones/condiciones-promotores-2026-11-26-5d405654dabb.html"
   },
   "privacidad": {
    "version": "2026-11-26",
-   "sha256": "92d2a824c781e7063e4b47c7b08228f4bb666b19d0073e00299696e0a28c86cf",
+   "sha256": "0b1b1a6382d2e1b0b9a8dbdc2f69490eb4317711a1be31da8c8132eac114da85",
    "url": "/utopia/legal/privacidad.html",
-   "copia": "/utopia/legal/versiones/privacidad-2026-11-26-92d2a824c781.html"
+   "copia": "/utopia/legal/versiones/privacidad-2026-11-26-0b1b1a6382d2.html"
   },
   "condiciones-de-compra": {
    "version": "2026-11-26",
-   "sha256": "2c37e2370f766676bf31f456ff0c07a58344226ef7c2edbedb63c76497244f27",
+   "sha256": "ee54a72b3832851edbdcdf9dc765cdac2dc0fd76d6ada39feab3252abb0b2b6a",
    "url": "/utopia/legal/condiciones-de-compra.html",
-   "copia": "/utopia/legal/versiones/condiciones-de-compra-2026-11-26-2c37e2370f76.html"
+   "copia": "/utopia/legal/versiones/condiciones-de-compra-2026-11-26-ee54a72b3832.html"
   },
   "reventa-y-transferencia": {
    "version": "2026-11-26",
-   "sha256": "1ae506aed57ccc14111bab80de2940c74d89b93f8f2ad7b68633630299342aba",
+   "sha256": "6de263aca79191ffccfcac52dc9c04a8cd7ca56d613b0e9368b8141f9c7e1789",
    "url": "/utopia/legal/reventa-y-transferencia.html",
-   "copia": "/utopia/legal/versiones/reventa-y-transferencia-2026-11-26-1ae506aed57c.html"
+   "copia": "/utopia/legal/versiones/reventa-y-transferencia-2026-11-26-6de263aca791.html"
   }
  }
 }
