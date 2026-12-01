@@ -50,13 +50,14 @@ Variables del `.env` que usa la marca: `APP_LOCALE`, `VITE_APP_LOGO_LIGHT/DARK`,
 ## Al actualizar la imagen de Hi.Events
 
 1. Cambia el digest en el compose y `docker compose up -d all-in-one`.
-2. `docker compose logs all-in-one | grep utopia-branding`: tiene que acabar en `fin: 10 OK, 0 con aviso`.
+2. `docker compose logs all-in-one | grep utopia-branding`: tiene que acabar en `fin: 11 OK, 0 con aviso`.
 3. Si hay avisos:
    - `msgid que ya no existen`: el texto cambió en inglés; busca el nuevo en `frontend/src/locales/es.po` de la imagen y actualiza `i18n/frontend-es.json`.
    - `el original cambió`: rehaz la plantilla de `overrides/` sobre la nueva (los cambios son pocas líneas marcadas con `$utopiaEs` o con un comentario «Utopia Tickets») y pon el `sha256` nuevo en `manifest.json`.
    - `config/app.php`: comprueba que la línea `'locale' => 'en',` sigue igual.
    - `index.html`: si cambió la cabecera, ajusta las expresiones del paso 1 (y el `<script type="module">` de entrada que busca el paso 9).
    - `textos fijos del JS`: los nombres de los `.js` llevan huella y cambian con cada versión. Busca el texto en inglés en `frontend/dist` (y en `node_modules/@mantine/core` para el `aria-label` de la contraseña), y pon en `overrides/js-textos.json` la ruta, el `sha256` del original y las veces que aparece cada texto.
+   - Grupos de las mejoras de diciembre (`index-D_iCEXGN.js`, `entry.server.js` y `frontend/server.js`): sus anclas se rehacen igual que las demás del paso 8, con los nombres de fichero del grupo nuevo. Si no entran, las páginas de Hi.Events salen sin CSP (no se rompen, pero pierden la protección); compruébalo con la cabecera `Content-Security-Policy` de una página de evento.
 4. Revisa a ojo la página del evento, la entrada, el check-in y un correo (Mailpit), y pasa un control de accesibilidad (axe).
 5. Los selectores de `utopia.css` usan clases estables (`hi-*`, `mantine-*`) y prefijos de módulos CSS (`[class*="_title_"]`). Una versión nueva puede cambiarlos: revísalo con capturas.
 
@@ -66,3 +67,13 @@ Variables del `.env` que usa la marca: `APP_LOCALE`, `VITE_APP_LOGO_LIGHT/DARK`,
 - Esta carpeta es una modificación de un programa AGPL: su código se ofrece a los usuarios igual que el de Hi.Events (AGPL §13).
 - Después de cambiar ficheros de `public/`, reinicia el contenedor: sirv lee la lista de ficheros al arrancar.
 - Ejemplos en la marca (entrada de la pantalla de acceso, nombres y correos de los formularios): siempre en español e inventados, nunca un evento real.
+- Servicio de fuera nuevo en las páginas de Hi.Events (vídeo, mapa, analítica, un chat como Chatwoot): antes de activarlo, añade su origen a la CSP del parche de `frontend/server.js` en `overrides/js-textos.json`; si no, el navegador lo bloquea. Las páginas propias (`/utopia/*`) tienen su propia CSP en `nginx/estaticas.conf`.
+
+## Mejoras de diciembre: idioma tras el JS, CSP de las páginas de Hi.Events, toque de 44 px y otros
+- **Idioma al hidratar** (paso 8): sin cookie `locale`, el cliente sigue el idioma con el que pintó el servidor (`<html lang>`), no el del navegador. `server.js` pone en `<html lang>` el idioma del SSR (la plantilla trae `lang="es"` del paso 1). Un rastreador en en-US sin `Accept-Language` ve la página en español también tras ejecutar el JS. Quien elige idioma en el selector lo guarda en la cookie, que va antes.
+- **CSP de las páginas públicas de Hi.Events** (paso 8, en `frontend/server.js`): organizador, evento, widget, pago, pedido, entradas y vistas previas. `server.js` genera un nonce por petición y lo pone en sus `<script>` en línea; `StaticRouterProvider` (`entry.server.js`), en el de hidratación. La cabecera solo sale si ese `<script>` lleva el nonce, así que si un parche del paso 8 no entra (imagen nueva), la página sale sin CSP en lugar de bloqueada. Permite scripts propios, Stripe.js y Turnstile; vídeos de YouTube sin cookies y Vimeo. Sin `frame-ancestors`, para que el widget y el pago se puedan enmarcar. Si se añade un servicio de fuera (un mapa incrustado, analítica, un chat), hay que añadir su origen a la CSP de `js-textos.json` o no cargará.
+- **`users/me` de la API** (paso 8): no se pide en las páginas públicas (daba 401 en la consola sin sesión). El panel lo sigue pidiendo igual.
+- **Resumen del pedido** (paso 8): el icono del desglose de gastos e impuestos es un `<button>` con nombre («Ver el desglose»), que se abre con el teclado.
+- **Toque de 44 px**: `public/utopia.css` amplía la zona de toque de los botones e iconos de Hi.Events con un `:after` transparente (lo que se ve no cambia) y sube a 44 px el alto de los enlaces del pie; `legal.css` e `inicio.css` hacen lo mismo en las páginas propias y la portada.
+- **Portada**: `inicio.js` añade un `ItemList` de schema.org con la URL de cada evento que pinta.
+- Lo comprueba `test/mejoras.test.mjs`.

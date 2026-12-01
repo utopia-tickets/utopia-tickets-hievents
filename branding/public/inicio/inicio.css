@@ -45,3 +45,6 @@ ul.eventos li { display: flex; }
 
 .ayuda-linea { font-size: 0.95rem; margin: 8px 0 0; }
 @media (max-width: 480px) { .top .acceso { padding: 5px 10px; } ul.eventos { gap: 14px; } }
+
+/* Zonas de toque de 44 px: el botón de acceso y el enlace de la cabecera de la sección. */
+.top .acceso, .seccion-cab a { display: inline-flex; align-items: center; min-height: 44px; }

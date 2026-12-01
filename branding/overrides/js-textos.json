@@ -175,11 +175,50 @@
       "ficheros": [
         {
           "ruta": "frontend/dist/client/assets/index-D_iCEXGN.js",
-          "sha256": "4d3dc6527d65d4cc9eb15dfff91f4b3a1ac764e8847d851ce76cb529f8c4d584"
+          "sha256": "4d3dc6527d65d4cc9eb15dfff91f4b3a1ac764e8847d851ce76cb529f8c4d584",
+          "cambios": [
+            [
+              "\"Effortlessly manage events and sell tickets online with Hi.Events\"",
+              "\"Gestiona eventos y vende entradas online con Hi.Events\"",
+              2
+            ],
+            [
+              "return Yv(n||window.navigator.language)}return\"en\"}",
+              "return Yv(n||document.documentElement.lang||window.navigator.language)}return\"en\"}",
+              1
+            ],
+            [
+              "iE=()=>su({queryKey:[O8],queryFn:async()=>{const{data:e}=await C8.me();return e},retry:!1})",
+              "iE=(t=!0)=>su({queryKey:[O8],queryFn:async()=>{const{data:e}=await C8.me();return e},retry:!1,enabled:t})",
+              1
+            ],
+            [
+              "P9=()=>{const e=iE(),t=()=>{",
+              "P9=()=>{const e=iE(typeof window>\"u\"||!/^\\/(event|events|e|organizer|organizers|widget|checkout|order|my-tickets|product)(\\/|$)/.test(window.location.pathname)),t=()=>{",
+              1
+            ],
+            [
+              "{data:t,isLoading:n}=iE(),r=_n(\"VITE_CHATWOOT_WEBSITE_TOKEN\")",
+              "{data:t,isLoading:n}=iE(typeof window>\"u\"||!/^\\/(event|events|e|organizer|organizers|widget|checkout|order|my-tickets|product)(\\/|$)/.test(window.location.pathname)),r=_n(\"VITE_CHATWOOT_WEBSITE_TOKEN\")",
+              1
+            ]
+          ]
         },
         {
           "ruta": "frontend/dist/server/entry.server.js",
-          "sha256": "129a26131e408a3c46e44d81e6f41100f5424bad9c28de6e48b3689d3f6813bf"
+          "sha256": "129a26131e408a3c46e44d81e6f41100f5424bad9c28de6e48b3689d3f6813bf",
+          "cambios": [
+            [
+              "\"Effortlessly manage events and sell tickets online with Hi.Events\"",
+              "\"Gestiona eventos y vende entradas online con Hi.Events\"",
+              2
+            ],
+            [
+              "children: /* @__PURE__ */ jsx(StaticRouterProvider, {\n      router: routerWithContext,\n      context\n    })",
+              "children: /* @__PURE__ */ jsx(StaticRouterProvider, {\n      router: routerWithContext,\n      context,\n      nonce: /^[0-9a-f]{32}$/.test(String(params.req.headers[\"x-utopia-nonce\"] || \"\")) ? String(params.req.headers[\"x-utopia-nonce\"]) : void 0\n    })",
+              1
+            ]
+          ]
         }
       ],
       "cambios": [
@@ -645,6 +684,53 @@
               "            res.setHeader(\"Content-Type\", \"text/html\");\n            return res.status(statusCode || 200).end(html);",
               "            res.setHeader(\"Content-Type\", \"text/html\");\n            // Utopia Tickets (nov-2026): las páginas públicas de «organizador no encontrado» y «evento no disponible»\n            // (GenericErrorPage, que la marca marca con <meta name=\"robots\" content=\"noindex\">) salían con 200.\n            // Salen con 404 de verdad, para que Google no las indexe como páginas vacías (soft 404).\n            const utopiaNoEncontrado = (!statusCode || statusCode === 200)\n                && /^\\/(event|events|e|organizer|organizers)\\//.test(requestPathOf(req))\n                && /<meta\\b[^>]*\\bname=\"robots\"[^>]*\\bcontent=\"noindex\"/.test(helmetHtml);\n            return res.status(utopiaNoEncontrado ? 404 : (statusCode || 200)).end(html);",
               1
+            ],
+            [
+              "            const { appHtml, dehydratedState, helmetContext, themeColors, htmlLang, statusCode, renderErrors, stylesheets } = await render(",
+              "            // Utopia (mejoras de diciembre): nonce de la CSP por petición, generado aquí (no se fía de ninguna cabecera\n            // que traiga la petición). StaticRouterProvider (entry.server.js) lo pone en el <script> de hidratación.\n            const utopiaNonce = globalThis.crypto.randomUUID().replace(/-/g, \"\");\n            req.headers[\"x-utopia-nonce\"] = utopiaNonce;\n            const { appHtml, dehydratedState, helmetContext, themeColors, htmlLang, statusCode, renderErrors, stylesheets } = await render(",
+              1
+            ],
+            [
+              "            const html = template\n                .replace('<html lang=\"en\">', () => `<html lang=\"${htmlLang}\">`)\n                .replace(\"</head>\", () => `${stylesheetLinks}</head>`)\n                .replace(\"<!--head-snippets-->\", () => headSnippets.join(\"\\n\"))\n                .replace(\"<!--app-html-->\", () => appHtml)\n                .replace(\"<!--dehydrated-state-->\", () => `<script>window.__REHYDRATED_STATE__ = ${stringifiedState};window.__THEME_COLORS__ = ${stringifiedThemeColors};window.__SSR_STYLED__ = ${stylesheets.length > 0}</script>`)\n                .replace(\"<!--environment-variables-->\", () => envVariablesHtml)\n                .replace(/<!--render-helmet-->.*?<!--\\/render-helmet-->/s, () => helmetHtml);\n",
+              "            // Utopia (mejoras de diciembre): (1) <html lang> con el idioma del SSR (la marca deja lang=\"es\" en la\n            // plantilla y el replace de «en» ya no casaba), para que el cliente siga en ese idioma al hidratar;\n            // (2) el nonce va SOLO en los <script> en línea (sin src) de la plantilla, de los fragmentos de cabecera, del\n            // estado y de las variables; los <script src> de fuera (analítica, si alguien la activa) siguen sujetos a la\n            // lista de orígenes. El HTML de la app (appHtml) no se toca: un <script> colado en una descripción no lo recibe.\n            const utopiaConNonce = (s) => s.replace(/<script(?![^>]*\\ssrc=)(?=[\\s>])/g, `<script nonce=\"${utopiaNonce}\"`);\n            const html = utopiaConNonce(template)\n                .replace(/<html lang=\"[^\"]*\">/, () => `<html lang=\"${htmlLang}\">`)\n                .replace(\"</head>\", () => `${stylesheetLinks}</head>`)\n                .replace(\"<!--head-snippets-->\", () => utopiaConNonce(headSnippets.join(\"\\n\")))\n                .replace(\"<!--app-html-->\", () => appHtml)\n                .replace(\"<!--dehydrated-state-->\", () => `<script nonce=\"${utopiaNonce}\">window.__REHYDRATED_STATE__ = ${stringifiedState};window.__THEME_COLORS__ = ${stringifiedThemeColors};window.__SSR_STYLED__ = ${stylesheets.length > 0}</script>`)\n                .replace(\"<!--environment-variables-->\", () => utopiaConNonce(envVariablesHtml))\n                .replace(/<!--render-helmet-->.*?<!--\\/render-helmet-->/s, () => helmetHtml.replace(/<script(?=[^>]*\\stype=\"application\\/ld\\+json\")(?![^>]*\\snonce=)/g, `<script nonce=\"${utopiaNonce}\"`));\n            // (2b) los bloques de datos JSON-LD del helmet también llevan el nonce (no se ejecutan, pero así todo <script>\n            // en línea de la página lo lleva); solo los de ese tipo, nada más del helmet.\n            // (3) CSP de las páginas que ve el público (organizador, evento, widget, pago, pedido, entradas y vistas\n            // previas; requestPathOf ya va en minúsculas). Solo si el <script> de hidratación lleva el nonce (el parche de\n            // entry.server.js entró): si no, sin CSP, para no bloquear la página. Se suma a la «frame-ancestors 'self'»\n            // que ya pone este servidor en las vistas previas. Orígenes: Stripe.js (y Link), Turnstile, YouTube sin\n            // cookies y Vimeo (vídeos de la ficha). Sin frame-ancestors: el widget y el pago se abren en otras webs.\n            const utopiaPublica = /^\\/(event|events|e|organizer|organizers|widget|checkout|order|my-tickets|product)(\\/|$)/.test(requestPathOf(req));\n            const utopiaHidrataOk = !appHtml.includes(\"__staticRouterHydrationData\") || appHtml.includes(`<script nonce=\"${utopiaNonce}\">window.__staticRouterHydrationData`);\n            if (utopiaPublica && utopiaHidrataOk) {\n                const utopiaCsp = \"default-src 'self'; \"\n                    + `script-src 'self' 'nonce-${utopiaNonce}' https://js.stripe.com https://*.js.stripe.com https://maps.googleapis.com https://challenges.cloudflare.com; `\n                    + \"style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; \"\n                    + \"connect-src 'self' https://api.stripe.com https://maps.googleapis.com https://link.com https://*.link.com; \"\n                    + \"frame-src 'self' https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://link.com https://*.link.com https://challenges.cloudflare.com https://www.youtube-nocookie.com https://player.vimeo.com; \"\n                    + \"object-src 'none'; base-uri 'self'; form-action 'self'\";\n                const utopiaPrevia = res.getHeader(\"Content-Security-Policy\");\n                res.setHeader(\"Content-Security-Policy\", utopiaPrevia ? [].concat(utopiaPrevia, utopiaCsp) : utopiaCsp);\n            }\n",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "resumen del pedido (pago): el icono del desglose de gastos e impuestos pasa de <span> a <button> con nombre («Ver el desglose»); axe daba aria-allowed-attr (aria-expanded en un span sin rol) y no se podía abrir con el teclado · y el título de cada paso del pago pasa de <h2> a <h1> (el pago no tenía <h1>)",
+      "ficheros": [
+        {
+          "ruta": "frontend/dist/client/assets/index-CDEqVKrc.js",
+          "sha256": "ccc5691ad96f342a7ecb2d0c6c4e30dd5d71c3cd6f57228cebd5470c57577b14",
+          "cambios": [
+            [
+              "e.jsx(r.Target,{children:e.jsx(\"span\",{className:t.infoIcon,children:e.jsx(q,{size:14})})})",
+              "e.jsx(r.Target,{children:e.jsx(\"button\",{type:\"button\",className:t.infoIcon,\"aria-label\":\"Ver el desglose\",children:e.jsx(q,{size:14})})})",
+              2
+            ],
+            [
+              "e.jsx(\"h2\",{className:m.title,children:l})",
+              "e.jsx(\"h1\",{className:m.title,children:l})",
+              1
+            ]
+          ]
+        },
+        {
+          "ruta": "frontend/dist/server/assets/index-BV0QxIqZ.js",
+          "sha256": "1c6c438c7f5650e4729001bebf7f6cd370f90c77dbe55f2ecb4564f0d8515321",
+          "cambios": [
+            [
+              "/* @__PURE__ */ jsx(Popover.Target, {\n                              children: /* @__PURE__ */ jsx(\"span\", {\n                                className: classes.infoIcon,",
+              "/* @__PURE__ */ jsx(Popover.Target, {\n                              children: /* @__PURE__ */ jsx(\"button\", {\n                                type: \"button\",\n                                className: classes.infoIcon,\n                                \"aria-label\": \"Ver el desglose\",",
+              2
+            ],
+            [
+              "/* @__PURE__ */ jsx(\"h2\", {\n      className: classes$1.title,",
+              "/* @__PURE__ */ jsx(\"h1\", {\n      className: classes$1.title,",
+              1
             ]
           ]
         }
@@ -653,5 +739,6 @@
   ],
   "_comentario_alta": "el grupo 4 añade en el registro (cliente y SSR) la casilla obligatoria «He leído y acepto las condiciones para promotores y la política de privacidad», que se envía como utopia_acepta_condiciones; el backend (overrides/CreateAccountRequest.php) la exige.",
   "_comentario_pie_legal": "el pie legal (aviso legal, privacidad, cookies y ayuda y contacto) en la página del organizador y del evento, el pago, el acceso y el alta. Mismo orden y textos que el pie de /utopia/*; estilos en public/utopia.css (.utopia-pie-legal). Si una versión nueva cambia estos ficheros, el pie vuelve al de la imagen (solo privacidad y condiciones) y patch.mjs avisa: rehacer el cambio sobre el original nuevo.",
-  "_comentario_buscadores": "Buscadores y datos del evento. JSON-LD del evento en el SSR (index-BFzkTHa0.js) y en el cliente (index-BjMQdjB0.js), que Google lee tras ejecutar el JS: @context https y @type corto (MusicEvent si la categoría es de música), name sin « | organizador», fechas con zona (+01:00), price con gastos (price_including_taxes_and_fees), validFrom solo si hay inicio de venta, sin null ni «currency» suelto, y la descripción sin entidades HTML (el «Meet&amp;amp;Greet» de og:description y del JSON-LD). GenericErrorPage (SSR y cliente) lleva <meta name=\"robots\" content=\"noindex\">, y frontend/server.js responde 404 cuando una página pública /event(s)/… la lleva. El formulario del comprador lleva autocomplete given-name, family-name y email. Al quitar ficheros de esta lista, ojo con la trampa que explica el README (devolverlos desde *.utopia-orig)."
+  "_comentario_buscadores": "Buscadores y datos del evento. JSON-LD del evento en el SSR (index-BFzkTHa0.js) y en el cliente (index-BjMQdjB0.js), que Google lee tras ejecutar el JS: @context https y @type corto (MusicEvent si la categoría es de música), name sin « | organizador», fechas con zona (+01:00), price con gastos (price_including_taxes_and_fees), validFrom solo si hay inicio de venta, sin null ni «currency» suelto, y la descripción sin entidades HTML (el «Meet&amp;amp;Greet» de og:description y del JSON-LD). GenericErrorPage (SSR y cliente) lleva <meta name=\"robots\" content=\"noindex\">, y frontend/server.js responde 404 cuando una página pública /event(s)/… la lleva. El formulario del comprador lleva autocomplete given-name, family-name y email. Al quitar ficheros de esta lista, ojo con la trampa que explica el README (devolverlos desde *.utopia-orig).",
+  "_comentario_mejoras_dic": "Mejoras de diciembre. index-D_iCEXGN.js y entry.server.js llevan sus propios «cambios» (el del texto emergente de Hi.Events más los nuevos): el cliente, sin cookie de idioma, sigue el <html lang> del SSR; la consulta users/me de la API no se pide en las páginas públicas; server.js genera el nonce, lo pone en los <script> en línea de la plantilla y manda la CSP de las páginas públicas solo si el de hidratación (StaticRouterProvider, entry.server.js) también lo lleva; además pone en <html lang> el idioma del SSR. Grupo nuevo: el icono del desglose del resumen del pedido es un botón."
 }

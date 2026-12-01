@@ -189,3 +189,28 @@ h2[class*="_sectionTitle_"], .hi-product-category-title {
    que hace Hi.Events con las portadas en banner que sí tienen tamaño. Con data-sized manda la regla de Hi.Events. */
 [class*="_cover_"][data-variant="banner"]:not([data-sized]) { aspect-ratio: 16 / 5; max-height: min(420px, 50vh); }
 [class*="_cover_"][data-variant="banner"]:not([data-sized]) [class*="_coverImage_"] { height: 100%; max-height: none; object-fit: cover; }
+
+/* === Zonas de toque de 44 px (WCAG 2.5.5) en las páginas de Hi.Events ===
+   Hi.Events ya cumple los 24 px de AA y amplía así los botones de cantidad (:after de -7 px). Aquí se hace lo mismo
+   con el resto: un :after transparente centrado de al menos 44×44 que recibe el toque; lo que se ve no cambia. Los
+   enlaces del pie (que van en filas seguidas) crecen de verdad hasta 44 px de alto para no pisarse entre filas. */
+[class*="_iconButton_"], [class*="_contactButton_"], [class*="_pillButton_"], [class*="_host_"], [class*="_segment_"],
+[class*="_metaItem_"], [class*="_factLink_"], [class*="_hostCardName_"] a, [class*="_hostCardMeta_"] a,
+[class*="_poweredByText_"] a, .hi-fee-toggle, .hi-details-toggle, .hi-have-a-promo-code-link, .hi-product-title,
+button[class*="_infoIcon_"] { position: relative; }
+[class*="_iconButton_"]::after, [class*="_contactButton_"]::after, [class*="_pillButton_"]::after, [class*="_host_"]::after,
+[class*="_segment_"]::after, [class*="_metaItem_"]::after, [class*="_factLink_"]::after, [class*="_hostCardName_"] a::after,
+[class*="_hostCardMeta_"] a::after, [class*="_poweredByText_"] a::after, .hi-fee-toggle::after, .hi-details-toggle::after,
+.hi-have-a-promo-code-link::after, .hi-product-title::after, button[class*="_infoIcon_"]::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+[class*="_footerLinks_"] a[class*="_footerLink_"], .utopia-pie-legal a { min-height: 44px; }
+[class*="_footerLinks_"], .utopia-pie-legal { row-gap: 0; }
+/* El icono del desglose del resumen del pedido ahora es un <button> (overrides/js-textos.json): sin el aspecto del
+   navegador, como el <span> de antes, y con foco visible. */
+button[class*="_infoIcon_"] { appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; line-height: 0; }
+button[class*="_infoIcon_"]:focus-visible { outline: 2px solid var(--utopia-teal-ink); outline-offset: 2px; border-radius: 50%; }
+/* El título del paso del pago ahora es <h1> (overrides/js-textos.json): mismo aspecto que el <h2> de Hi.Events, sin el
+   estilo «de cartel» de los h1 con clase _title_. */
+[class*="_stepTitleBlock_"] h1[class*="_title_"] { font-weight: 700 !important; text-transform: none; letter-spacing: -0.01em !important; line-height: normal !important; }

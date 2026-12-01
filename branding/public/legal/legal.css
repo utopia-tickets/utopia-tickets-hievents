@@ -75,3 +75,11 @@ footer .powered { flex-basis: 100%; color: #333; }
 footer .powered a { color: var(--teal-ink); }
 nav.toc ol { list-style: none; padding-left: 0; }
 nav.toc li { break-inside: avoid; padding: 2px 0; }
+
+/* Zonas de toque de 44 px (WCAG 2.5.5): cabecera, navegación, pie e índice. Crece la caja del enlace, no el texto.
+   Los enlaces dentro de un párrafo quedan como están (la norma los exime). */
+.skip { min-height: 44px; display: inline-flex; align-items: center; }
+.top .brand, .mainnav a, footer > a, footer .powered a, nav.toc li a { display: inline-flex; align-items: center; min-height: 44px; }
+.top .brand { min-width: 44px; }
+footer { row-gap: 0; }
+nav.toc li { padding: 0; }

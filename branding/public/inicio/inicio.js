@@ -97,6 +97,20 @@
     return li;
   }
 
+  // Para los buscadores: la misma lista, como ItemList de schema.org (Google la lee al ejecutar el JS). Solo posición y
+  // URL de cada evento, como pide Google para una página de resumen: los datos de cada evento van en su propia ficha.
+  function datosParaBuscadores(evs) {
+    try {
+      var ld = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: evs.map(function (e, i) {
+        return { '@type': 'ListItem', position: i + 1, url: location.origin + '/event/' + encodeURIComponent(e.id) + '/' + encodeURIComponent(e.slug || 'evento') };
+      }) };
+      var s = document.createElement('script');
+      s.type = 'application/ld+json'; s.id = 'eventos-ld';
+      s.textContent = JSON.stringify(ld).replace(/</g, '\\u003c');
+      document.head.appendChild(s);
+    } catch (x) { /* sin datos para buscadores; la lista visible no depende de esto */ }
+  }
+
   function vacio() {
     estado.className = 'vacio';
     estado.innerHTML = '';
@@ -124,6 +138,7 @@
     evs.sort(function (a, b) { return String(a.next_occurrence_start_date || a.start_date || '9').localeCompare(String(b.next_occurrence_start_date || b.start_date || '9')); });
     if (!evs.length) { vacio(); raiz.setAttribute('data-total', '0'); return; }
     evs.forEach(function (e) { lista.appendChild(tarjeta(e)); });
+    datosParaBuscadores(evs);
     estado.hidden = true;
     lista.hidden = false;
     raiz.setAttribute('data-total', String(evs.length));
