@@ -553,7 +553,7 @@
             ],
             [
               "    \"@context\": \"http://schema.org\",\n    \"@type\": \"http://schema.org/Event\",\n    name: title2,\n",
-              "    \"@context\": \"https://schema.org\",\n    \"@type\": MUSIC_CATEGORIES.includes(event.category ?? \"\") ? \"MusicEvent\" : \"Event\",\n    name: event.title,\n",
+              "    \"@context\": \"https://schema.org\",\n    \"@type\": MUSIC_CATEGORIES.includes(event.category ?? \"\") ? \"MusicEvent\" : \"Event\",\n    name: event.title,\n    ...((_utopiaP) => _utopiaP ? { performer: { \"@type\": \"MusicGroup\", name: _utopiaP } } : {})(typeof event.title === \"string\" && event.title.includes(\"\\u00b7\") ? event.title.split(\"\\u00b7\")[0].trim() : \"\"),\n",
               1
             ],
             [
@@ -624,7 +624,7 @@
             ],
             [
               "W={\"@context\":\"http://schema.org\",\"@type\":\"http://schema.org/Event\",name:i,",
-              "W={\"@context\":\"https://schema.org\",\"@type\":[\"MUSIC\",\"FESTIVAL\",\"NIGHTLIFE\"].includes(s.category??\"\")?\"MusicEvent\":\"Event\",name:s.title,",
+              "W={\"@context\":\"https://schema.org\",\"@type\":[\"MUSIC\",\"FESTIVAL\",\"NIGHTLIFE\"].includes(s.category??\"\")?\"MusicEvent\":\"Event\",name:s.title,...(P=>P?{performer:{\"@type\":\"MusicGroup\",name:P}}:{})(typeof s.title==\"string\"&&s.title.includes(\"\\u00b7\")?s.title.split(\"\\u00b7\")[0].trim():\"\"),",
               1
             ],
             [
@@ -740,5 +740,6 @@
   "_comentario_alta": "el grupo 4 añade en el registro (cliente y SSR) la casilla obligatoria «He leído y acepto las condiciones para promotores y la política de privacidad», que se envía como utopia_acepta_condiciones; el backend (overrides/CreateAccountRequest.php) la exige.",
   "_comentario_pie_legal": "el pie legal (aviso legal, privacidad, cookies y ayuda y contacto) en la página del organizador y del evento, el pago, el acceso y el alta. Mismo orden y textos que el pie de /utopia/*; estilos en public/utopia.css (.utopia-pie-legal). Si una versión nueva cambia estos ficheros, el pie vuelve al de la imagen (solo privacidad y condiciones) y patch.mjs avisa: rehacer el cambio sobre el original nuevo.",
   "_comentario_buscadores": "Buscadores y datos del evento. JSON-LD del evento en el SSR (index-BFzkTHa0.js) y en el cliente (index-BjMQdjB0.js), que Google lee tras ejecutar el JS: @context https y @type corto (MusicEvent si la categoría es de música), name sin « | organizador», fechas con zona (+01:00), price con gastos (price_including_taxes_and_fees), validFrom solo si hay inicio de venta, sin null ni «currency» suelto, y la descripción sin entidades HTML (el «Meet&amp;amp;Greet» de og:description y del JSON-LD). GenericErrorPage (SSR y cliente) lleva <meta name=\"robots\" content=\"noindex\">, y frontend/server.js responde 404 cuando una página pública /event(s)/… la lleva. El formulario del comprador lleva autocomplete given-name, family-name y email. Al quitar ficheros de esta lista, ojo con la trampa que explica el README (devolverlos desde *.utopia-orig).",
-  "_comentario_mejoras_dic": "Mejoras de diciembre. index-D_iCEXGN.js y entry.server.js llevan sus propios «cambios» (el del texto emergente de Hi.Events más los nuevos): el cliente, sin cookie de idioma, sigue el <html lang> del SSR; la consulta users/me de la API no se pide en las páginas públicas; server.js genera el nonce, lo pone en los <script> en línea de la plantilla y manda la CSP de las páginas públicas solo si el de hidratación (StaticRouterProvider, entry.server.js) también lo lleva; además pone en <html lang> el idioma del SSR. Grupo nuevo: el icono del desglose del resumen del pedido es un botón."
+  "_comentario_mejoras_dic": "Mejoras de diciembre. index-D_iCEXGN.js y entry.server.js llevan sus propios «cambios» (el del texto emergente de Hi.Events más los nuevos): el cliente, sin cookie de idioma, sigue el <html lang> del SSR; la consulta users/me de la API no se pide en las páginas públicas; server.js genera el nonce, lo pone en los <script> en línea de la plantilla y manda la CSP de las páginas públicas solo si el de hidratación (StaticRouterProvider, entry.server.js) también lo lleva; además pone en <html lang> el idioma del SSR. Grupo nuevo: el icono del desglose del resumen del pedido es un botón.",
+  "_comentario_performer": "El JSON-LD del evento (SSR y cliente, en los cambios de index-BFzkTHa0.js e index-BjMQdjB0.js que ponen «name») lleva performer {\"@type\": \"MusicGroup\", name} con el texto antes del primer «·» del título, recortado; si el título no lleva «·» o lo de antes queda vacío, no se añade. Va antes del cartel de Hi.Events (lineupStructuredData), que manda si el evento tiene cartel con su sección activa. validFrom sigue saliendo solo del inicio de venta de cada entrada. Test: test/performer.test.mjs."
 }
