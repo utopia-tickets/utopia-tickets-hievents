@@ -3,7 +3,7 @@
 //   vigente (falla 30 días antes de caducar y si pasa de un año), Canonical, texto UTF-8 y fuera de los sitemaps.
 // - robots.txt declara los dos sitemaps; cada página propia lleva su canónica absoluta y el sitemap propio lista justo las
 //   indexables; la 404 es noindex, sin canónica y fuera del sitemap.
-// - nginx: sin X-XSS-Protection; «/» con DENY y frame-ancestors 'none'; /utopia/ con la CSP estricta; la página del
+// - nginx: sin X-XSS-Protection; «/» con DENY y CSP; /utopia/ con la CSP estricta; la página del
 //   evento, el pago y el widget siguen fuera de las rutas con DENY (el widget los enmarca a propósito).
 // Ejecutar desde branding/: node --test test/seguridad.test.mjs   (o BRANDING=<dir> node --test <ruta>/seguridad.test.mjs)
 import { test } from 'node:test';
@@ -116,12 +116,29 @@ test('nginx: sin X-XSS-Protection, «/» con DENY y frame-ancestors, /utopia/ co
   const bloque = (re) => { const m = ubi.match(re); assert.ok(m, `falta el bloque ${re}`); return m[0]; };
   const raiz = bloque(/location = \/ \{[\s\S]*?\n\}/);
   assert.match(raiz, /add_header X-Frame-Options "DENY" always;/);
-  assert.match(raiz, /add_header Content-Security-Policy "frame-ancestors 'none'" always;/);
+  // «/» con la CSP de /utopia/ más img-src para las portadas de los eventos.
+  const cspRaiz = meta(raiz, /add_header Content-Security-Policy "([^"]+)" always;/) || '';
+  for (const d of ["default-src 'self'", "script-src 'self' 'nonce-$request_id'", "img-src 'self' data: https:", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'"]) assert.ok(cspRaiz.includes(d), `falta ${d} en la CSP de «/»`);
+  assert.doesNotMatch(cspRaiz, /unsafe-inline|unsafe-eval|\*/, 'CSP de «/» sin comodines ni unsafe-*');
+  assert.equal(raiz.split('add_header Content-Security-Policy').length - 1, 1, '«/» con una sola CSP');
+  const portada = leer('public/inicio/index.html');
+  assert.doesNotMatch(portada.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ''), /<script(?![^>]*\ssrc=)[^>]*>|<style|\sstyle=|\son[a-z]+=/i, 'la portada no puede llevar scripts ni estilos en línea');
+  const desc = meta(portada, /<meta name="description" content="([^"]*)">/) || '';
+  assert.ok(desc.length >= 50 && desc.length <= 160, `meta descripción de «/» con ${desc.length} caracteres (máximo 160)`);
   assert.match(bloque(/location \^~ \/utopia\/ \{[\s\S]*?\n\}/), /include \/branding\/nginx\/estaticas\.conf;/);
   assert.match(bloque(/location = \/\.well-known\/security\.txt \{[\s\S]*?\n\}/), /rewrite \^ \/utopia\/security\.txt break;/);
   assert.match(ubi, /^rewrite \^\/robots\\\.txt\$ \/utopia\/robots\.txt last;$/m);
   const panel = new RegExp(meta(ubi, /location ~ (\^\/\([^)]*\)\(\/\|\$\)) \{/));
   for (const p of ['/events/1/utopia', '/event/1/x', '/checkout/1/abc/details', '/widget/1']) assert.ok(!panel.test(p), `${p} tiene que poder enmarcarse (widget)`);
   for (const p of ['/manage/events', '/auth/login']) assert.ok(panel.test(p), `${p} tiene que llevar DENY`);
+  // El panel y el acceso mandan «es» al SSR sin Accept-Language (o con «*»), sin depender de idioma.conf.
+  const bPanel = bloque(/location ~ \^\/\(manage[\s\S]*?\n\}/);
+  assert.match(bPanel, /set \$utopia_idioma_panel \$http_accept_language;/);
+  assert.match(bPanel, /if \(\$http_accept_language = ""\) \{ set \$utopia_idioma_panel "es"; \}/);
+  assert.match(bPanel, /proxy_set_header Accept-Language \$utopia_idioma_panel;/);
+  assert.doesNotMatch(ubi, /\$utopia_accept_language/, 'ubicaciones.conf no puede usar el map de idioma.conf (puede no estar)');
+  const re = new RegExp(meta(bPanel, /if \(\$http_accept_language ~ "([^"]+)"\)/));
+  for (const v of ['*', ' * ', '*;q=0.5', '*, en']) assert.ok(re.test(v), `«${v}» tiene que dar es`);
+  for (const v of ['en', 'es-ES', 'de-DE,de;q=0.9', 'en, *']) assert.ok(!re.test(v), `«${v}» tiene que pasar tal cual`);
   assert.ok(existsSync(join(PUB, '404.html')), 'falta public/404.html');
 });

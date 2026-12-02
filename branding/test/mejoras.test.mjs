@@ -35,8 +35,8 @@ test('CSP de las páginas públicas (server.js): nonce propio, Stripe y Turnstil
   // El nonce lo genera server.js (no viene de la petición) y la CSP solo sale si la hidratación lo lleva.
   assert.ok(srv.includes('const utopiaNonce = globalThis.crypto.randomUUID().replace(/-/g, "");'));
   assert.ok(srv.includes('req.headers["x-utopia-nonce"] = utopiaNonce;'));
-  assert.ok(srv.includes('if (utopiaPublica && utopiaHidrataOk) {'));
-  assert.ok(srv.includes('[].concat(utopiaPrevia, utopiaCsp)'), 'se pierde la frame-ancestors de las vistas previas');
+  assert.ok(srv.includes('if ((utopiaPublica || utopiaAcceso) && utopiaHidrataOk) {'));
+  assert.ok(srv.includes('[].concat(utopiaPrevia, utopiaCspFinal)'), 'se pierde la frame-ancestors de las vistas previas');
   // Solo los <script> en línea reciben el nonce; los <script src> de fuera siguen sujetos a la lista.
   const re = new RegExp(srv.match(/s\.replace\(\/(.*)\/g, `<script nonce=/)[1]);
   assert.ok(re.test('<script>'), 'el en línea tiene que recibir el nonce');
@@ -45,6 +45,12 @@ test('CSP de las páginas públicas (server.js): nonce propio, Stripe y Turnstil
   const pub = new RegExp(srv.match(/const utopiaPublica = \/(.*)\/\.test\(requestPathOf\(req\)\);/)[1]);
   for (const p of ['/events/1/utopia', '/event/1/x', '/widget/1', '/checkout/1/abc/details', '/order/1/abc/print', '/my-tickets/abc', '/event/1/preview']) assert.ok(pub.test(p), p);
   for (const p of ['/manage/events', '/auth/login', '/check-in/abc', '/box-office/abc', '/sso/x', '/widget.js']) assert.ok(!pub.test(p), p);
+  // El acceso y el alta (/auth/*) llevan la misma CSP con frame-ancestors 'none'; el panel no.
+  const acc = new RegExp(srv.match(/const utopiaAcceso = \/(.*)\/\.test\(requestPathOf\(req\)\);/)[1]);
+  for (const p of ['/auth/login', '/auth/register', '/auth/forgot-password', '/auth/reset-password/x', '/auth/accept-invitation/x', '/auth']) assert.ok(acc.test(p), p);
+  for (const p of ['/manage/events', '/authx', '/account', '/welcome', '/event/1/auth', '/widget/1']) assert.ok(!acc.test(p), p);
+  assert.ok(srv.includes(`const utopiaCspFinal = utopiaAcceso ? utopiaCsp + "; frame-ancestors 'none'" : utopiaCsp;`), 'el acceso sin frame-ancestors none');
+  assert.ok(srv.includes('res.setHeader("Content-Security-Policy", utopiaPrevia ? [].concat(utopiaPrevia, utopiaCspFinal) : utopiaCspFinal);'), 'la CSP final no es la que se manda');
 });
 
 test('nginx sin cambios de esta tarea: no hay csp-publica.conf ni X-Utopia-Nonce', () => {

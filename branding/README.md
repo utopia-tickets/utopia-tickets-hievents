@@ -77,3 +77,10 @@ Variables del `.env` que usa la marca: `APP_LOCALE`, `VITE_APP_LOGO_LIGHT/DARK`,
 - **Toque de 44 px**: `public/utopia.css` amplía la zona de toque de los botones e iconos de Hi.Events con un `:after` transparente (lo que se ve no cambia) y sube a 44 px el alto de los enlaces del pie; `legal.css` e `inicio.css` hacen lo mismo en las páginas propias y la portada.
 - **Portada**: `inicio.js` añade un `ItemList` de schema.org con la URL de cada evento que pinta.
 - Lo comprueba `test/mejoras.test.mjs`.
+
+## Acceso y alta: CSP e idioma; CSP de la portada
+- **CSP de `/auth/*`** (paso 8, `frontend/server.js`): el acceso, el alta, la contraseña olvidada y la invitación llevan la misma CSP con nonce que las páginas públicas, más `frame-ancestors 'none'`. Turnstile del alta ya está permitido. El panel (`/manage/*`) sigue sin ella: el acceso entra en él con una carga completa de página. Si se añade algo de fuera al acceso (un proveedor de SSO con su script, por ejemplo), hay que añadir su origen a la CSP de `js-textos.json`.
+- **Idioma del panel y del acceso** (`nginx/ubicaciones.conf`, bloque 3): sin `Accept-Language` o solo con `*`, el SSR recibe `es`, como `location /` con `idioma.conf`. No usa el map de `idioma.conf` (sin ese fichero nginx no arrancaría), sino un `set` con dos `if`. La cookie `locale` y un `Accept-Language` con idioma siguen mandando.
+- **CSP de «/»** (`nginx/ubicaciones.conf`, bloque 4): la de `/utopia/` (`estaticas.conf`) más `img-src 'self' data: https:` para las portadas de los eventos. La portada no puede llevar `<script>` ni estilos en línea (salvo el JSON-LD).
+- Meta descripción de la portada en 159 caracteres (máximo 160).
+- Lo comprueban `test/mejoras.test.mjs` y `test/seguridad.test.mjs`.
