@@ -16,6 +16,7 @@
   --utopia-orange: #FF6831;
   --utopia-teal: #68C3B7;
   --utopia-teal-ink: #1F6F66;      /* turquesa oscurecido para texto sobre blanco: 6,0:1 (AA) */
+  --utopia-orange-ink: #C23400;    /* naranja oscurecido (mismo tono, luz 38 %) para texto: 5,2:1 sobre #FFF6F3 (AA) */
   --utopia-ink: #000000;
   --utopia-paper: #FFFFFF;
   --utopia-grey: #C5C5C5;
@@ -141,8 +142,10 @@ h2[class*="_sectionTitle_"], .hi-product-category-title {
 }
 [class*="_rightPanel_"] [class*="_stubQr_"] { fill: var(--utopia-ink) !important; }
 [class*="_rightPanel_"] [class*="_ticketMain_"] { border-left: 6px solid var(--utopia-teal); }
+/* El sello «Agotado» es texto (15 px): en naranja de marca daba 2,7:1. Texto en naranja oscuro y borde en el de marca
+   (decorativo). */
 [class*="_rightPanel_"] [class*="_stamp_"] {
-  color: var(--utopia-orange) !important; border-color: var(--utopia-orange) !important;
+  color: var(--utopia-orange-ink) !important; border-color: var(--utopia-orange) !important;
   background: color-mix(in srgb, var(--utopia-orange) 6%, transparent) !important; border-radius: 0 !important; font-weight: 900 !important;
 }
 [class*="_rightPanel_"] [class*="_tickerTrack_"] { font-family: var(--utopia-font) !important; font-weight: 700; color: color-mix(in srgb, white 70%, transparent) !important; }

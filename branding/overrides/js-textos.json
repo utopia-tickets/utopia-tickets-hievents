@@ -217,6 +217,41 @@
               "children: /* @__PURE__ */ jsx(StaticRouterProvider, {\n      router: routerWithContext,\n      context\n    })",
               "children: /* @__PURE__ */ jsx(StaticRouterProvider, {\n      router: routerWithContext,\n      context,\n      nonce: /^[0-9a-f]{32}$/.test(String(params.req.headers[\"x-utopia-nonce\"] || \"\")) ? String(params.req.headers[\"x-utopia-nonce\"]) : void 0\n    })",
               1
+            ],
+            [
+              "    path: \"auth\",\n    loader: authRouteLoader,\n",
+              "    path: \"auth\",\n    loader: authRouteLoader,\n    handle: {\n      // Utopia (acceso sin salto): CSS de esta pantalla en el HTML del SSR (routeStylesheets), sin salto al cargar.\n      styles: \"src/components/layouts/AuthLayout/index.tsx\"\n    },\n",
+              1
+            ],
+            [
+              "        path: \"login\",\n",
+              "        path: \"login\",\n        handle: {\n          // Utopia (acceso sin salto): CSS de esta pantalla en el HTML del SSR (routeStylesheets), sin salto al cargar.\n          styles: \"src/components/routes/auth/Login/index.tsx\"\n        },\n",
+              1
+            ],
+            [
+              "        path: \"register\",\n",
+              "        path: \"register\",\n        handle: {\n          // Utopia (acceso sin salto): CSS de esta pantalla en el HTML del SSR (routeStylesheets), sin salto al cargar.\n          styles: \"src/components/routes/auth/Register/index.tsx\"\n        },\n",
+              1
+            ],
+            [
+              "        path: \"forgot-password\",\n",
+              "        path: \"forgot-password\",\n        handle: {\n          // Utopia (acceso sin salto): CSS de esta pantalla en el HTML del SSR (routeStylesheets), sin salto al cargar.\n          styles: \"src/components/routes/auth/ForgotPassword/index.tsx\"\n        },\n",
+              1
+            ],
+            [
+              "        path: \"reset-password/:token\",\n",
+              "        path: \"reset-password/:token\",\n        handle: {\n          // Utopia (acceso sin salto): CSS de esta pantalla en el HTML del SSR (routeStylesheets), sin salto al cargar.\n          styles: \"src/components/routes/auth/ResetPassword/index.tsx\"\n        },\n",
+              1
+            ],
+            [
+              "        path: \"accept-invitation/:token\",\n",
+              "        path: \"accept-invitation/:token\",\n        handle: {\n          // Utopia (acceso sin salto): CSS de esta pantalla en el HTML del SSR (routeStylesheets), sin salto al cargar.\n          styles: \"src/components/routes/auth/AcceptInvitation/index.tsx\"\n        },\n",
+              1
+            ],
+            [
+              "        path: \"two-factor-setup\",\n",
+              "        path: \"two-factor-setup\",\n        handle: {\n          // Utopia (acceso sin salto): CSS de esta pantalla en el HTML del SSR (routeStylesheets), sin salto al cargar.\n          styles: \"src/components/routes/auth/RequiredTwoFactorSetup/index.tsx\"\n        },\n",
+              1
             ]
           ]
         }
@@ -742,5 +777,6 @@
   "_comentario_buscadores": "Buscadores y datos del evento. JSON-LD del evento en el SSR (index-BFzkTHa0.js) y en el cliente (index-BjMQdjB0.js), que Google lee tras ejecutar el JS: @context https y @type corto (MusicEvent si la categoría es de música), name sin « | organizador», fechas con zona (+01:00), price con gastos (price_including_taxes_and_fees), validFrom solo si hay inicio de venta, sin null ni «currency» suelto, y la descripción sin entidades HTML (el «Meet&amp;amp;Greet» de og:description y del JSON-LD). GenericErrorPage (SSR y cliente) lleva <meta name=\"robots\" content=\"noindex\">, y frontend/server.js responde 404 cuando una página pública /event(s)/… la lleva. El formulario del comprador lleva autocomplete given-name, family-name y email. Al quitar ficheros de esta lista, ojo con la trampa que explica el README (devolverlos desde *.utopia-orig).",
   "_comentario_mejoras_dic": "Mejoras de diciembre. index-D_iCEXGN.js y entry.server.js llevan sus propios «cambios» (el del texto emergente de Hi.Events más los nuevos): el cliente, sin cookie de idioma, sigue el <html lang> del SSR; la consulta users/me de la API no se pide en las páginas públicas; server.js genera el nonce, lo pone en los <script> en línea de la plantilla y manda la CSP de las páginas públicas solo si el de hidratación (StaticRouterProvider, entry.server.js) también lo lleva; además pone en <html lang> el idioma del SSR. Grupo nuevo: el icono del desglose del resumen del pedido es un botón.",
   "_comentario_performer": "El JSON-LD del evento (SSR y cliente, en los cambios de index-BFzkTHa0.js e index-BjMQdjB0.js que ponen «name») lleva performer {\"@type\": \"MusicGroup\", name} con el texto antes del primer «·» del título, recortado; si el título no lleva «·» o lo de antes queda vacío, no se añade. Va antes del cartel de Hi.Events (lineupStructuredData), que manda si el evento tiene cartel con su sección activa. validFrom sigue saliendo solo del inicio de venta de cada entrada. Test: test/performer.test.mjs.",
-  "_comentario_acceso": "Acceso y alta: la CSP con nonce de server.js también en /auth/* (acceso, alta, contraseña olvidada, invitación), con frame-ancestors 'none'. Misma política que las páginas públicas; Turnstile del alta ya está en script-src y frame-src."
+  "_comentario_acceso": "Acceso y alta: la CSP con nonce de server.js también en /auth/* (acceso, alta, contraseña olvidada, invitación), con frame-ancestors 'none'. Misma política que las páginas públicas; Turnstile del alta ya está en script-src y frame-src.",
+  "_comentario_acceso_sin_salto": "Acceso sin salto: entry.server.js lleva 7 cambios más: handle.styles en la ruta /auth y en sus 6 pantallas (clave del manifiesto de Vite), como upstream hace con PublicEvent. Así el SSR de /auth/* trae su CSS y el formulario no salta al cargar (CLS 0,50 → 0 en escritorio). Al cambiar de imagen: si upstream ya pone handle en esas rutas, quitar estos 7; si cambia una clave, mirar .vite/manifest.json."
 }
