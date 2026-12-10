@@ -418,7 +418,6 @@ def fila(p, stripe):
     return f'<tr><td>{f(p)}</td><td>{f(stripe)}</td><td>{f(COM_IVA)}</td><td><strong>{f(rec)}</strong></td></tr>'
 
 PROMO_HOME = f'''<section class="hero">
-<p class="kicker">Para promotores, salas y artistas</p>
 <p class="claim">Vende tus entradas con tu marca. <span>Cobra al momento.</span></p>
 <p>El dinero de cada entrada llega a tu propia cuenta de Stripe en el momento de la venta. Nosotros solo cobramos 0,50 € + IVA por entrada de pago.</p>
 <p class="ctas"><a class="btn" href="/auth/register">Crear mi cuenta gratis</a> <a class="btn btn-ghost" href="/utopia/promotores/guia.html">Ver la guía</a></p>
