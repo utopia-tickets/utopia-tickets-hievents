@@ -104,7 +104,7 @@ def page(path, title, body, desc, current=None, lead=None, meta=True, toc=None, 
 <body class="{kind}">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="top">
-  <a class="brand" href="{ORG_URL}" aria-label="Utopia Tickets, ir a los eventos"><img src="/utopia/logo/utopia-tickets-horizontal-negativo.svg" alt="Utopia Tickets" width="176" height="37"></a>
+  <a class="brand" href="{ORG_URL}" aria-label="Utopia Tickets, inicio"><img src="/utopia/logo/utopia-tickets-horizontal-negativo.svg" alt="Utopia Tickets" width="176" height="37"></a>
   <nav class="mainnav" aria-label="Principal">
 {nav}
   </nav>
@@ -171,7 +171,7 @@ ERROR_404 = dict(
     body=f'''<p>Puede que el enlace esté mal escrito o que la página ya no exista. Desde aquí puedes seguir:</p>
 <ul>
 <li><a href="/">Inicio de Utopia Tickets</a></li>
-<li><a href="{ORG_URL}">Eventos a la venta</a></li>
+<li><a href="{ORG_URL}#eventos">Eventos a la venta</a></li>
 <li><a href="/utopia/ayuda/">Ayuda para compradores</a></li>
 <li><a href="/utopia/legal/">Información legal</a></li>
 </ul>
