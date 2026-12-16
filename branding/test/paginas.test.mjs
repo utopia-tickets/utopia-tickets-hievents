@@ -57,9 +57,9 @@ test('configuración publicada: reproduce byte a byte lo que hay en public/', (t
     assert.equal(sha(readFileSync(join(g.pub, f))), sha(readFileSync(join(B, 'public', f))),
       `public/${f} no es lo que genera gen_paginas.py con BORRADOR=0 REPO_PUBLICO=1`);
   }
-  // Lo demás que toca el generador (legal/versiones.json y sus copias) va en el test siguiente.
-  const resto = (m) => new Map([...m].filter(([k]) => !k.startsWith('legal/versiones')));
-  assert.deepEqual(resto(arbol(g.pub)), resto(arbol(join(B, 'public'))), 'el generador no añade ni cambia ningún otro fichero de public/');
+  // Todo public/ igual, legal/versiones.json y sus copias incluidos: la huella que guarda cada alta es la que regenera
+  // el código publicado, no solo una coherente consigo misma (los tests siguientes miran esa coherencia).
+  assert.deepEqual(arbol(g.pub), arbol(join(B, 'public')), 'el generador no añade ni cambia ningún otro fichero de public/, legal/versiones.json incluido');
 });
 
 // Prueba legal del alta: utopia_aceptaciones guarda la huella que dice legal/versiones.json. Tiene que ser la del
