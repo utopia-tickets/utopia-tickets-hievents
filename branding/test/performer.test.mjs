@@ -1,4 +1,4 @@
-// performer en el JSON-LD del evento (paso 8, overrides/js-textos.json), en el SSR y en el cliente.
+// cambio 9e70c5 · performer en el JSON-LD del evento (paso 8, overrides/js-textos.json), en el SSR y en el cliente.
 // Si el título lleva «·», performer = {"@type": "MusicGroup", name: <texto antes del primer «·», recortado>};
 // si no lo lleva (o lo de antes queda vacío), no se añade. Va justo después de «name» y antes del cartel de
 // Hi.Events (lineupStructuredData), así que si un evento tiene cartel con su sección activa, manda el de Hi.Events.
@@ -34,8 +34,8 @@ const conCli = (title) => new Function('s', `return {${cli}}`)({ title });
 
 const casos = [
   ['Dúo Ejemplo & Amigos · Gira 2027 · Ciudad', 'Dúo Ejemplo & Amigos'],
-  ['Dúo Ejemplo·Gira', 'Dúo Ejemplo'],
-  ['  Banda Ficticia  · Sala X', 'Banda Ficticia'],
+  ['Dúo & Amigos·Gira', 'Dúo & Amigos'],
+  ['  Bolu2Death  · Sala X', 'Bolu2Death'],
   ['Concierto sin punto medio', null],
   [' · Solo detrás', null],
   ['', null],

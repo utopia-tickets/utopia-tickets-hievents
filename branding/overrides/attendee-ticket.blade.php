@@ -1,4 +1,4 @@
-{{-- Utopia Tickets (nov-2026): copia de la v2.2.0 con fechas en español si el idioma del correo es es. Original sha256 ccaa1bf2237c9d98 --}}
+{{-- cambio 2fa711 Utopia: copia de la v2.2.0 con fechas en español si el idioma del correo es es. Original sha256 ccaa1bf2237c9d98 --}}
 @php use Carbon\Carbon; use HiEvents\Helper\DateHelper; @endphp
 @php /** @var \HiEvents\DomainObjects\EventDomainObject $event */ @endphp
 @php /** @var \HiEvents\DomainObjects\EventSettingDomainObject $eventSettings */ @endphp

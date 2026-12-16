@@ -46,7 +46,7 @@
             @elseif($mailBranding?->hideHiEventsBranding)
                 © {{ date('Y') }} {{ $mailBranding->organizerName }}
             @else
-                {{-- Utopia Tickets (nov-2026): aviso reformulado según la sección 7(b) de la AGPL; el enlace sigue yendo a hi.events y se ve igual. --}}
+                {{-- Utopia Tickets (cambio 0f9d5e): aviso reformulado según la sección 7(b) de la AGPL; el enlace sigue yendo a hi.events y se ve igual. --}}
                 {{-- (c) Hi.Events Ltd 2024-present --}}
                 {{-- Hi.Events is licensed under the GNU Affero General Public License (AGPL) version 3. --}}
                 {{-- The full licence text is in the LICENCE file in the repository root. --}}

@@ -1,4 +1,4 @@
-{{-- Utopia Tickets (nov-2026): copia de la v2.2.0 con la fecha en español («sábado 5 de diciembre de 2026 a las 19:30») si el idioma del correo es es. Original sha256 561333f2583dc786 --}}
+{{-- cambio fafb54 Utopia: copia de la v2.2.0 con la fecha en español («sábado 5 de diciembre de 2026 a las 19:30») si el idioma del correo es es. Original sha256 561333f2583dc786 --}}
 @php /** @var \HiEvents\DomainObjects\EventDomainObject $event */ @endphp
 @php /** @var \HiEvents\DomainObjects\EventOccurrenceDomainObject $occurrence */ @endphp
 @php /** @var \HiEvents\DomainObjects\OrganizerDomainObject $organizer */ @endphp

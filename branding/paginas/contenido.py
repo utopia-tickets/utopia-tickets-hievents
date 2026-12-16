@@ -6,9 +6,7 @@
 FECHA = '25 de noviembre de 2026'
 VERSION = '20261125b'
 VERSION_LEGAL = '2026-11-26'
-# Logo y «Eventos a la venta» de las páginas propias: la portada, que lista los eventos de todos los organizadores
-# (la página del organizador 1 sale vacía porque los eventos son de otros organizadores).
-ORG_URL = '/'
+ORG_URL = '/events/1/utopia'
 MAIL = 'tickets@utopiabooking.com'
 MAIL_PRIV = 'privacidad@utopiabooking.com'
 TEL = '640 05 87 78'

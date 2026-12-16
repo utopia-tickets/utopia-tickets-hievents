@@ -1,4 +1,4 @@
-/* Portada pública de Utopia Tickets: lista los eventos PUBLICADOS y no terminados de los organizadores
+/* cambio 05dc91 · Portada pública de Utopia Tickets: lista los eventos PUBLICADOS y no terminados de los organizadores
    de data-organizadores (por defecto solo el 1, «Utopia») con el API público de Hi.Events. Nada a mano.
    Defensas: (1) credentials:'omit' para que la sesión de un organizador no cuele sus borradores (el API los devuelve
    si la petición lleva su sesión); (2) solo organizadores con status LIVE; (3) solo eventos status LIVE y no ENDED. */

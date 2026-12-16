@@ -1,6 +1,6 @@
 <?php
 
-// Utopia Tickets (nov-2026). Fichero NUEVO que añade la marca (no sustituye nada de la imagen): registro de la aceptación de
+// Utopia (cambio 1a8660). Fichero NUEVO que añade la marca (no sustituye nada de la imagen): registro de la aceptación de
 // las condiciones en el alta libre de promotores y de la revisión de cada alta por Utopia. Idempotente.
 
 use Illuminate\Database\Migrations\Migration;

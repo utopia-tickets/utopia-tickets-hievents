@@ -31,7 +31,7 @@ class CreateAccountRequest extends BaseRequest
             'marketing_opt_in' => 'boolean|nullable',
             ...$this->attributionRules(),
             'turnstile_token' => ['nullable', 'string', 'max:2048'],
-            // Utopia Tickets (nov-2026): alta libre de promotores con aceptación expresa de las condiciones para
+            // Utopia (cambio 1a8660): alta libre de promotores con aceptación expresa de las condiciones para
             // promotores y de la política de privacidad. Sin la casilla marcada no se crea la cuenta.
             'utopia_acepta_condiciones' => ['accepted'],
         ];

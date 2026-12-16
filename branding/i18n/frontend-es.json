@@ -1,5 +1,5 @@
 {
- "_comentario": "Correcciones del catálogo es del frontend de Hi.Events (lingui compilado). Clave = msgid original en inglés; valor = traducción nueva. Solo textos sin marcadores de plural. Lo aplica 99-utopia-branding.sh al arrancar.",
+ "_comentario": "cambio 2fa711. Correcciones del catálogo es del frontend de Hi.Events (lingui compilado). Clave = msgid original en inglés; valor = traducción nueva. Solo textos sin marcadores de plural. Lo aplica 99-utopia-branding.sh al arrancar.",
  "Guests": "Asistentes",
  "Your ticket for": "Tu entrada para",
  "Select Ticket": "Seleccionar entrada",
@@ -18,8 +18,8 @@
  "Refund order": "Reembolsar pedido",
  "Order Cancelled": "Pedido cancelado",
  "Copy Link": "Copiar enlace",
- "Powered by": "Powered by Utopia Tickets based on",
- "_comentario_registro": "registro, recuperar clave y pago (de tú, sin «John/Herrero» ni «Honorarios»). Los valores con [\"0\"] son mensajes lingui con marcador: se respetan tal cual.",
+ "Powered by": "Funciona con Utopia Tickets, basado en",
+ "_comentario_680c47": "cambio 680c47: registro, recuperar clave y pago (de tú, sin «John/Herrero» ni «Honorarios»). Los valores con [\"0\"] son mensajes lingui con marcador: se respetan tal cual.",
  "First name": "Nombre",
  "First Name": "Nombre",
  "Smith": "García",
@@ -60,11 +60,11 @@
   ]
  ],
  "Event Date": "Fecha del evento",
- "_comentario_pago": "primera capa de privacidad junto al pago, «Condiciones de compra» en el pie e IVA español de la comisión en los ajustes del organizador.",
+ "_comentario_fafb54": "cambio fafb54 (QA r1): primera capa de privacidad junto al pago, «Condiciones de compra» en el pie e IVA español de la comisión en los ajustes del organizador.",
  "Terms of Service": "Condiciones de compra",
  "As your business is based in Ireland, Irish VAT at 23% applies automatically to all platform fees.": "Como tu empresa está en España, la comisión de la plataforma lleva automáticamente el IVA español del 21 %.",
  "VAT treatment for platform fees: EU VAT-registered businesses can use the reverse charge mechanism (0% - Article 196 of VAT Directive 2006/112/EC). Non-VAT registered businesses are charged Irish VAT at 23%.": "IVA de la comisión de la plataforma: las empresas españolas pagan el IVA del 21 %. Las de otros países de la UE con NIF-IVA válido usan la inversión del sujeto pasivo (0 %, artículo 196 de la Directiva 2006/112/CE); las que no lo tienen pagan el 21 %.",
  "Enter your VAT number including the country code, without spaces (e.g., IE1234567A, DE123456789)": "Escribe tu NIF-IVA con el código del país y sin espacios (por ejemplo, ESB12345678 o FR12345678901)",
- "_comentario_alta": "el pie del registro (y del acceso) ya no enlaza a las condiciones de compra; da la primera capa de privacidad del promotor. La aceptación de las condiciones para promotores va en la casilla obligatoria (overrides/js-textos.json, grupo 4).",
+ "_comentario_1a8660": "cambio 1a8660: el pie del registro (y del acceso) ya no enlaza a las condiciones de compra; da la primera capa de privacidad del promotor. La aceptación de las condiciones para promotores va en la casilla obligatoria (overrides/js-textos.json, grupo 4).",
  "By continuing you agree to our <0>Terms of Service</0> and <1>Privacy Policy</1>.": "Utopia Booking S.L. trata tus datos para gestionar tu cuenta y el contrato de promotor. Tienes tus derechos y toda la información en la <1>política de privacidad</1>."
 }

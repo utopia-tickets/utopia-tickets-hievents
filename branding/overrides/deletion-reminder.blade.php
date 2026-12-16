@@ -1,6 +1,6 @@
 @php /** @var string $scheduledDeletionDate */ @endphp
 @php /** @var string $cancelLink */ @endphp
-{{-- Utopia Tickets (nov-2026): copia de la v2.2.0 con la fecha en español si el idioma del correo es es. Original sha256 47ac057d002474c7 --}}
+{{-- cambio fafb54 Utopia: copia de la v2.2.0 con la fecha en español si el idioma del correo es es. Original sha256 47ac057d002474c7 --}}
 @php
     // ProcessScheduledAccountDeletionsJob la da con toFormattedDateString() ('M j, Y', «Dec 5, 2026», siempre en inglés): pasa a «5 de diciembre de 2026».
     if (str_starts_with(app()->getLocale(), 'es')) {

@@ -1,5 +1,5 @@
 {
- "_comentario": "Se fusiona sobre /app/backend/lang/es.json al arrancar. Textos de los correos en español natural y de tú; incluye las claves que faltaban en la v2.2.0. Textos de todos los correos (cuenta, lista de espera, enlace de pago, cambios de pedido/entrada, mensajes del organizador) de tú y sin «correo electrónico».",
+ "_comentario": "cambio 2fa711. Se fusiona sobre /app/backend/lang/es.json al arrancar. Textos de los correos en español natural y de tú; incluye las claves que faltaban en la v2.2.0. cambio fafb54: textos de todos los correos (cuenta, lista de espera, enlace de pago, cambios de pedido/entrada, mensajes del organizador) de tú y sin «correo electrónico».",
  "Your Order is Confirmed! ": "Tu pedido está confirmado",
  "Your Order is Confirmed!": "Tu pedido está confirmado",
  "Order placed: payment needed": "Pedido hecho: falta el pago",
@@ -152,6 +152,6 @@
  "If you take no action, the deletion will proceed automatically and cannot be undone.": "Si no haces nada, la cuenta se eliminará automáticamente y no se podrá deshacer.",
  "Continue": "Comprar entradas",
  "Default check-in": "Puerta principal",
- "_comentario_preguntas": "aviso de las preguntas obligatorias de la compra (BaseQuestionRule; la imagen no lo pasaba por __(), ver overrides/BaseQuestionRule.php).",
+ "_comentario_79e40f": "cambio 79e40f: aviso de las preguntas obligatorias de la compra (BaseQuestionRule; la imagen no lo pasaba por __(), ver overrides/BaseQuestionRule.php).",
  "This field is required.": "Este campo es obligatorio."
 }

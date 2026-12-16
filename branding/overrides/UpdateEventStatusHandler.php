@@ -83,7 +83,7 @@ readonly class UpdateEventStatusHandler
             );
         }
 
-        // Utopia Tickets (nov-2026): con el alta libre, un promotor no publica ningún evento hasta conectar su cuenta de
+        // Utopia (cambio 1a8660): con el alta libre, un promotor no publica ningún evento hasta conectar su cuenta de
         // Stripe (que verifica su identidad y es donde cobra). Así nadie vende sin Stripe, tampoco con «pagar más tarde».
         if ($updateEventStatusDTO->status === EventStatus::LIVE->name
             && config('app.saas_mode_enabled')

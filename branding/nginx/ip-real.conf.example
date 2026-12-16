@@ -1,0 +1,14 @@
+# EJEMPLO: copia este fichero a ip-real.conf y pon la IP fija de tu cloudflared en lugar de IP_FIJA_DE_CLOUDFLARED.
+# cambio d249d5 · IP real del comprador detrás del túnel (incluido en http {} por el paso 10 de patch.mjs).
+# En el servidor de producción todo el tráfico público entra por cloudflared, con la IP fija IP_FIJA_DE_CLOUDFLARED en la red del compose
+# (docker-compose.yml del servidor de producción; las IP dinámicas van en RANGO_DINAMICO_DEL_COMPOSE, así que nadie más puede tenerla).
+# Solo si la conexión viene de esa IP se cree la cabecera CF-Connecting-IP, que pone el borde de Cloudflare y que el
+# cliente no puede falsificar (Cloudflare la sustituye). Desde cualquier otra IP (la VPN, la red interna) la
+# cabecera se ignora y la IP sigue siendo la de la conexión. Sin real_ip_recursive: un solo salto.
+# Con esto el log de acceso, X-Real-IP del SSR y el X-Forwarded-For que recibe Laravel llevan la IP del comprador;
+# el REMOTE_ADDR de PHP sigue siendo el de la conexión (patch.mjs lo fija con $realip_remote_addr) para que Laravel
+# siga fiándose solo del túnel (APP_TRUSTED_PROXIES) y no cambien ni el https ni el prefijo /api.
+# En el servidor de pruebas no hay túnel: este fichero no cambia nada (ninguna conexión llega desde IP_FIJA_DE_CLOUDFLARED).
+# Si cambia la IP de cloudflared en el compose del servidor de producción, se cambia aquí y en APP_TRUSTED_PROXIES.
+set_real_ip_from IP_FIJA_DE_CLOUDFLARED;
+real_ip_header CF-Connecting-IP;

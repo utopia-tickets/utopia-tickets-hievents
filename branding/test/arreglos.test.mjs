@@ -1,6 +1,6 @@
-// Comprobaciones estáticas de la capa de marca: buscadores, datos del evento, autocompletar y nginx.
+// cambio ddfde6 · Comprobaciones estáticas de la capa de marca para los arreglos de cambio 588d4a (P2-1, P2-2, P2-4, P2-6).
 // Ejecutar desde branding/: node --test test/arreglos.test.mjs   (o BRANDING=<dir> node --test <ruta>/arreglos.test.mjs)
-// La prueba de verdad (cabeceras, estados y JSON-LD servidos) se hace contra el servidor en marcha.
+// La prueba de verdad (cabeceras, estados y JSON-LD servidos) es la sonda de out/TIQUETERA-ARREGLOS-3DIC-20261127.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -48,7 +48,7 @@ test('nginx: noindex por cabecera, robots.txt sin Disallow, favicon real, redire
   // En el bloque /utopia/, los «if» solo llevan «set» y van antes de los «rewrite … break».
   const bloque = u.slice(u.indexOf('location ^~ /utopia/ {'), u.indexOf('location ~ ^/(manage'));
   const ifs = bloque.split('\n').map((x) => x.trim()).filter((x) => x.startsWith('if ('));
-  assert.equal(ifs.length, 4);
+  assert.equal(ifs.length, 7); // cambio e23e02: 4 + los 3 de legal.css con versión de fecha
   for (const l of ifs) assert.match(l, /\{ set \$utopia_\w+ "[^"]*"; \}$/);
   assert.ok(bloque.lastIndexOf('if (') < bloque.indexOf('rewrite '), 'los if van antes de los rewrite');
   const robots = readFileSync(join(PUB, 'robots.txt'), 'utf-8');

@@ -132,7 +132,7 @@ abstract class BaseQuestionRule implements ValidationRule, DataAwareRule, Valida
         }
 
         if (empty($response) || (is_array($response) && empty($response['answer']))) {
-            // Utopia Tickets (nov-2026): la imagen deja este aviso sin __(), así que salía en inglés en la compra.
+            // Utopia (cambio 79e40f): la imagen deja este aviso sin __(), así que salía en inglés en la compra.
             $validationMessages[$key.'.answer'][] = __('This field is required.');
         }
 

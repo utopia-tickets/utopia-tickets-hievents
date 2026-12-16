@@ -2,7 +2,7 @@
 @php /** @var string $scheduledDeletionDate */ @endphp
 @php /** @var bool $willBeAnonymized */ @endphp
 @php /** @var string $cancelLink */ @endphp
-{{-- Utopia Tickets (nov-2026): copia de la v2.2.0 con la fecha en español si el idioma del correo es es. Original sha256 c1b5c53ed5c54f20 --}}
+{{-- cambio fafb54 Utopia: copia de la v2.2.0 con la fecha en español si el idioma del correo es es. Original sha256 c1b5c53ed5c54f20 --}}
 @php
     // AccountDeletionRequestedEmail la da con toFormattedDateString() ('M j, Y', «Dec 5, 2026», siempre en inglés): pasa a «5 de diciembre de 2026».
     if (str_starts_with(app()->getLocale(), 'es')) {

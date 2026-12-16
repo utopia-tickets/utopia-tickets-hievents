@@ -1,4 +1,4 @@
-{{-- Utopia Tickets (nov-2026): copia de la v2.2.0; el contacto es el correo de atención del evento (support_email), no el de la cuenta del organizador. Original sha256 6280844d2ba76806 --}}
+{{-- cambio 56f4cb Utopia: copia de la v2.2.0; el contacto es el correo de atención del evento (support_email), no el de la cuenta del organizador. Original sha256 6280844d2ba76806 --}}
 @php /** @var \HiEvents\DomainObjects\OrderDomainObject $order */ @endphp
 @php /** @var \HiEvents\DomainObjects\EventDomainObject $event */ @endphp
 @php /** @var \HiEvents\DomainObjects\OrganizerDomainObject $organizer */ @endphp

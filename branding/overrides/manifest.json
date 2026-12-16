@@ -98,5 +98,30 @@
   "target": "backend/app/Validators/Rules/BaseQuestionRule.php",
   "file": "BaseQuestionRule.php",
   "originalSha256": "0bb0e565efe885937a8c8ee461272beee3e0da9cfa1cae4ade6b5bbe4e2b91dc"
+ },
+ {
+  "target": "backend/app/DomainObjects/Enums/EmailDeliveryProvider.php",
+  "file": "EmailDeliveryProvider.php",
+  "originalSha256": "f9adbce53b8b40301bcbb482ebeb02d0caea4b165de006bffcf0aa71ce5e2635"
+ },
+ {
+  "target": "backend/app/Services/Infrastructure/Email/Delivery/EmailDeliveryWebhookReceiverResolver.php",
+  "file": "EmailDeliveryWebhookReceiverResolver.php",
+  "originalSha256": "841468dc4b92482658c7338649453ea038cad38bf1af61b01273deaa3e8ad80a"
+ },
+ {
+  "target": "backend/config/services.php",
+  "file": "services.php",
+  "originalSha256": "4e446b41f7fa46618ca847a47e6ec2676570331ba80c828b5f7056e3d1e0e096"
+ },
+ {
+  "target": "backend/app/Services/Infrastructure/Email/Delivery/BrevoEmailDeliveryWebhookReceiver.php",
+  "file": "nuevos/BrevoEmailDeliveryWebhookReceiver.php",
+  "nuevo": true
+ },
+ {
+  "target": "backend/lang/es/validation.php",
+  "file": "validation-es.php",
+  "originalSha256": "6c4d6184c3f7b1651651d840a3d8c6c1de12a8ff3c025c9f77982f0bf9b990d1"
  }
 ]

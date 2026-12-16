@@ -1,7 +1,7 @@
-/* Utopia Tickets · capa de marca sobre Hi.Events v2.2.0. Sin fork: se carga desde index.html.
+/* Utopia Tickets · capa de marca sobre Hi.Events v2.2.0 (cambio 2fa711). Sin fork: se carga desde index.html.
    Paleta y tipografía de utopiabooking.com (DESIGN.md): Chivo autoalojada, tinta #000, papel #fff,
    turquesa #68C3B7 para la acción, naranja #FF6831 de acento, gris #C5C5C5 y superficie #F2F2F2.
-   Regla fija: el aviso «Desarrollado por Hi.Events» (AGPL §7b, decisión de Utopia) no se oculta,
+   Regla fija: el aviso «Desarrollado por Hi.Events» (AGPL §7b, decisión da1cd7) no se oculta,
    ni se encoge, ni se le baja el contraste. Nada de este fichero lo toca. */
 
 @font-face {
@@ -16,7 +16,7 @@
   --utopia-orange: #FF6831;
   --utopia-teal: #68C3B7;
   --utopia-teal-ink: #1F6F66;      /* turquesa oscurecido para texto sobre blanco: 6,0:1 (AA) */
-  --utopia-orange-ink: #C23400;    /* naranja oscurecido (mismo tono, luz 38 %) para texto: 5,2:1 sobre #FFF6F3 (AA) */
+  --utopia-orange-ink: #C23400;    /* naranja oscurecido (mismo tono, luz 38 %) para texto: 5,2:1 sobre #FFF6F3 (AA), cambio eaede4 */
   --utopia-ink: #000000;
   --utopia-paper: #FFFFFF;
   --utopia-grey: #C5C5C5;
@@ -94,7 +94,7 @@ h2[class*="_sectionTitle_"], .hi-product-category-title {
 /* Portadas con esquinas rectas, como los carteles de la web. */
 [class*="_cover"] img, img[class*="_cover"], [class*="_coverImage"], [class*="_hero"] img { border-radius: 0 !important; }
 
-/* AA medido con axe: grises y verdes de la imagen por debajo de 4,5:1. Solo se oscurecen. */
+/* AA medido con axe (cambio 2fa711): grises y verdes de la imagen por debajo de 4,5:1. Solo se oscurecen. */
 [class*="_eyebrow_"] { color: var(--utopia-teal-ink) !important; }
 [class*="_selfServiceHint_"], [class*="_detailContent_"] [class*="_label"] { color: #595959 !important; }
 [class*="_poweredByText_"] { color: #404040 !important; }
@@ -102,7 +102,7 @@ h2[class*="_sectionTitle_"], .hi-product-category-title {
 .mantine-Button-root[data-variant="light"], .mantine-Button-root[data-variant="subtle"],
 .mantine-Button-root[data-variant="outline"] { --button-color: var(--utopia-teal-ink) !important; color: var(--utopia-teal-ink) !important; }
 
-/* === Pantallas de acceso, registro y recuperar clave ===
+/* === Pantallas de acceso, registro y recuperar clave (cambio 680c47) ===
    El panel de la derecha y la entrada de ejemplo traían el verde y la letra de máquina de Hi.Events: aquí van con
    tinta, turquesa y naranja de Utopia, Chivo y esquinas rectas. Los textos de la entrada se cambian en
    overrides/js-textos.json. Selectores por prefijo de módulo CSS (_rightPanel_, _ticket…_), solo dentro del layout. */
@@ -143,7 +143,7 @@ h2[class*="_sectionTitle_"], .hi-product-category-title {
 [class*="_rightPanel_"] [class*="_stubQr_"] { fill: var(--utopia-ink) !important; }
 [class*="_rightPanel_"] [class*="_ticketMain_"] { border-left: 6px solid var(--utopia-teal); }
 /* El sello «Agotado» es texto (15 px): en naranja de marca daba 2,7:1. Texto en naranja oscuro y borde en el de marca
-   (decorativo). */
+   (decorativo). cambio eaede4. */
 [class*="_rightPanel_"] [class*="_stamp_"] {
   color: var(--utopia-orange-ink) !important; border-color: var(--utopia-orange) !important;
   background: color-mix(in srgb, var(--utopia-orange) 6%, transparent) !important; border-radius: 0 !important; font-weight: 900 !important;
@@ -186,7 +186,7 @@ h2[class*="_sectionTitle_"], .hi-product-category-title {
 [class*="_countdown_"] { color: var(--utopia-teal-ink) !important; }
 :root { --mantine-color-error: #C92A2A !important; }
 
-/* Portada en banner sin tamaño conocido (Hi.Events guarda width/height null en las subidas sin procesar,
+/* cambio ddfde6 · Portada en banner sin tamaño conocido (Hi.Events guarda width/height null en las subidas sin procesar,
    y entonces no pone data-sized ni --cover-ratio): la página saltaba al cargar la imagen (CLS 0,156 en el organizador).
    Se reserva un hueco 16:5 (el de la portada del Organizador Utopia, 1600×500) y la imagen lo llena recortada, igual
    que hace Hi.Events con las portadas en banner que sí tienen tamaño. Con data-sized manda la regla de Hi.Events. */

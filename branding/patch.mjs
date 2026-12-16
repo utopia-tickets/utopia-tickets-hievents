@@ -1,9 +1,9 @@
-// Marca de Utopia sobre Hi.Events sin fork.
+// cambio 2fa711 · Marca de Utopia sobre Hi.Events sin fork.
 // Se ejecuta DENTRO del contenedor all-in-one en cada arranque (desde /etc/entrypoint.d/99-utopia-branding.sh),
 // antes de /startup.sh. Cada fichero que toca se restaura primero desde su copia prístina (*.utopia-orig), así que
 // es idempotente. Si algo no encaja (otra versión de la imagen), avisa y sigue: nunca impide que arranque la app.
 // Uso local de prueba: node patch.mjs --root <copia de /app> --branding <dir branding>
-//   --nginx <copia del nginx.conf de la imagen> y --solo '<nombre del paso>' (solo para pruebas).
+//   cambio 762e54: --nginx <copia del nginx.conf de la imagen> y --solo '<nombre del paso>' (solo para pruebas).
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -126,11 +126,11 @@ step('tema de correo', () => {
   const f = path.join(BE, 'resources/views/vendor/mail/html/themes/default.css');
   const base = pristine(f);
   const add = fs.readFileSync(path.join(B, 'mail/utopia-mail.css'), 'utf-8');
-  fs.writeFileSync(f, base + '\n/* === Utopia Tickets === */\n' + add);
+  fs.writeFileSync(f, base + '\n/* === Utopia (cambio 2fa711) === */\n' + add);
   return `${add.length} bytes añadidos`;
 });
 
-// 6) Plantillas Blade con fechas en inglés, y el alta libre (CreateAccountRequest/Action,
+// 6) Plantillas Blade con fechas en inglés, y desde cambio 1a8660 el alta libre (CreateAccountRequest/Action,
 //    UpdateEventStatusHandler) y ficheros nuevos («nuevo»: true, como la migración de utopia_aceptaciones) (formato fijo 'F j, Y' / 'D, M j, Y · g:i A'): se sustituyen solo si el
 //    original coincide con el sha256 esperado; si la imagen cambió, se deja el original y se avisa.
 step('plantillas Blade (fechas y pie)', () => {
@@ -139,10 +139,10 @@ step('plantillas Blade (fechas y pie)', () => {
   for (const it of man) {
     const dst = path.join(ROOT, it.target);
     if (it.nuevo) {
-      // Fichero NUEVO de la marca (p. ej. una migración propia): se escribe si no existe o si ya es
-      // nuestro (lleva «Fichero NUEVO que añade la marca»). Nunca se pisa un fichero de la imagen con el mismo nombre.
+      // Fichero NUEVO de la marca (cambio 1a8660, p. ej. una migración propia): se escribe si no existe o si ya es
+      // nuestro (lleva «Utopia (cambio »). Nunca se pisa un fichero de la imagen con el mismo nombre.
       const nuestro = fs.readFileSync(path.join(B, 'overrides', it.file), 'utf-8');
-      if (fs.existsSync(dst) && !fs.readFileSync(dst, 'utf-8').includes('Fichero NUEVO que añade la marca')) { warn(`${it.target}: ya existe en la imagen, no se toca`); continue; }
+      if (fs.existsSync(dst) && !fs.readFileSync(dst, 'utf-8').includes('Utopia (cambio ')) { warn(`${it.target}: ya existe en la imagen, no se toca`); continue; }
       fs.writeFileSync(dst, nuestro);
       done.push(path.basename(it.target) + ' (nuevo)');
       continue;
@@ -170,7 +170,7 @@ step('config/app.php (locale)', () => {
 });
 
 // 8) Textos fijos en el JavaScript compilado (no pasan por lingui): la entrada de ejemplo de la pantalla de acceso, el
-//    título por defecto del organizador, etc. Por fichero: solo si el original coincide con su sha256 y
+//    título por defecto del organizador, etc. (cambio 680c47). Por fichero: solo si el original coincide con su sha256 y
 //    cada texto aparece exactamente las veces esperadas; si no, se deja el de la imagen y se avisa.
 step('textos fijos del JS', () => {
   const f = path.join(B, 'overrides/js-textos.json');
@@ -233,7 +233,7 @@ step('título del evento sin organizador', () => {
   return `${total} apariciones (${ficheros.join(', ')})`;
 });
 
-// 9) Caché de los navegadores: los .js de /assets/ llevan el mismo nombre aunque los cambiemos y el
+// 9) Caché de los navegadores (cambio 680c47): los .js de /assets/ llevan el mismo nombre aunque los cambiemos y el
 //    servidor no manda Cache-Control, así que un navegador que ya los tenía seguía usando la versión vieja durante
 //    horas (y React avisaba de textos distintos). Para cada .js del cliente que hemos tocado (los que tienen copia
 //    *.utopia-orig) se añade ?v=<huella del contenido>: en el <script> de entrada y con un importmap para los que se
@@ -258,14 +258,20 @@ step('versiones contra la caché', () => {
   return `${Object.keys(map).length} módulos versionados`;
 });
 
-// 10) nginx: cabeceras de seguridad, sin versión de nginx ni «X-Powered-By: Express», caché larga en
+// 10) nginx (cambio fafb54): cabeceras de seguridad, sin versión de nginx ni «X-Powered-By: Express», caché larga en
 //     /assets/ (con huella) y de una hora en /utopia/, y el panel fuera de marcos ajenos. Solo si el nginx.conf de la
 //     imagen coincide con su sha256; si no, se deja el de la imagen y se avisa. nginx arranca después (supervisord),
 //     así que lee la versión nueva. Los fragmentos viven en /branding/nginx/.
-//     Si existe nginx/idioma.conf (un map de nivel http), se incluye en http {} y «location /» manda al
+//     cambio 762e54: si existe nginx/idioma.conf (un map de nivel http), se incluye en http {} y «location /» manda al
 //     SSR $utopia_accept_language: «es» cuando la petición no trae idioma (los rastreadores) y el suyo cuando lo trae.
 //     Antes se pasa «nginx -t» con esa versión; si falla, se escribe la de siempre y se avisa. Sin idioma.conf, el
 //     nginx.conf sale byte a byte igual que antes.
+//     cambio d249d5: si existe nginx/ip-real.conf (set_real_ip_from de cloudflared y real_ip_header CF-Connecting-IP),
+//     se incluye en http {} y, detrás de cada «include fastcgi_params;» (son 3), PHP recibe REMOTE_ADDR =
+//     $realip_remote_addr (la conexión, como antes) y X-Forwarded-For = $proxy_add_x_forwarded_for (con la IP real al
+//     final). Así el log ve al comprador y Laravel sigue fiándose solo del túnel (APP_TRUSTED_PROXIES): toma la IP del
+//     comprador del final de X-Forwarded-For y no cambian el https ni el prefijo /api. Antes se pasa «nginx -t»; si
+//     falla o no hay 3 «include fastcgi_params;», se deja sin ella y se avisa.
 function nginxValida(conf) {
   const tmp = NGINX + '.utopia-candidata';
   fs.writeFileSync(tmp, conf);
@@ -298,8 +304,22 @@ step('nginx (cabeceras y caché)', () => {
     if (ok === true) { n = c; idioma = ', SSR en español sin Accept-Language'; }
     else warn('nginx (idioma): nginx -t falla con idioma.conf, se deja sin ella:', ok);
   }
+  let ipReal = '';
+  if (fs.existsSync(path.join(B, 'nginx/ip-real.conf'))) {
+    const fc = /^( +)include fastcgi_params;$/gm;
+    const veces = (n.match(fc) || []).length;
+    if (veces !== 3) warn(`nginx (ip real): ${veces} «include fastcgi_params;» en vez de 3, se deja sin ip-real.conf`);
+    else {
+      const c = n.replace('   server_tokens off;', '   server_tokens off;\n   include /branding/nginx/ip-real.conf;')
+        .replace(fc, (_, s) => `${s}include fastcgi_params;\n${s}fastcgi_param REMOTE_ADDR $realip_remote_addr;\n` +
+          `${s}fastcgi_param HTTP_X_FORWARDED_FOR $proxy_add_x_forwarded_for;`);
+      const ok = nginxValida(c);
+      if (ok === true) { n = c; ipReal = ', IP real del túnel (CF-Connecting-IP)'; }
+      else warn('nginx (ip real): nginx -t falla con ip-real.conf, se deja sin ella:', ok);
+    }
+  }
   fs.writeFileSync(f, n);
-  return 'server_tokens off, 4 cabeceras, caché de /assets y /utopia, panel con X-Frame-Options' + idioma;
+  return 'server_tokens off, 4 cabeceras, caché de /assets y /utopia, panel con X-Frame-Options' + idioma + ipReal;
 });
 
 const bad = results.filter(r => r[1] !== 'OK').length;

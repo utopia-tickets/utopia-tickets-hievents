@@ -1,10 +1,10 @@
-// Acceso sin salto · El acceso y el alta (/auth/*) llegan pintados del SSR y el sello del panel tiene contraste AA.
+// cambio eaede4 · El acceso y el alta (/auth/*) llegan pintados del SSR y el sello del panel tiene contraste AA.
 // Lo que no puede volver atrás sin que nadie se entere:
 // - entry.server.js (paso 8, overrides/js-textos.json) declara handle.styles en /auth y en sus 6 pantallas; sin eso el
 //   HTML del SSR no trae el CSS de AuthShell y el formulario salta al cargarlo (CLS 0,50 en escritorio);
 // - cada clave existe en el manifiesto de Vite de la imagen y da al menos un CSS (si no, no se enlaza nada);
 // - el sello «Agotado» va en un naranja con ≥ 4,5:1 sobre su fondo (#FFF6F3).
-// La prueba de verdad es Lighthouse sobre la página servida (CLS < 0,1 y color-contrast sin fallos).
+// La prueba de verdad es Lighthouse sobre la página servida (out/TIQUETERA-LOGIN-CLS-CONTRASTE-20261209).
 // Ejecutar desde branding/: node --test test/login-cls.test.mjs (dentro del contenedor mira también /app).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -36,7 +36,7 @@ const cambiosEntry = () => {
 
 test('entry.server.js: handle.styles en /auth y sus 6 pantallas, una vez cada uno', () => {
   const it = cambiosEntry();
-  const nuevos = it.cambios.filter(([, a]) => a.includes('Utopia (acceso sin salto)'));
+  const nuevos = it.cambios.filter(([, a]) => a.includes('Utopia (cambio eaede4)'));
   assert.equal(nuevos.length, 7);
   const claves = nuevos.map(([de, a, n]) => {
     assert.equal(n, 1);

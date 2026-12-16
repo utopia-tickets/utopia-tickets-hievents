@@ -1,5 +1,5 @@
-{{-- Utopia Tickets (nov-2026): copia de la v2.2.0 con fechas en español si el idioma del correo es es. Original sha256 dcab578f5ca20587
-     el contacto es el correo de atención del evento (support_email), no el de la cuenta del organizador, y sale el lugar --}}
+{{-- cambio 2fa711 Utopia: copia de la v2.2.0 con fechas en español si el idioma del correo es es. Original sha256 dcab578f5ca20587
+     cambio 56f4cb: el contacto es el correo de atención del evento (support_email), no el de la cuenta del organizador, y sale el lugar --}}
 @php use Carbon\Carbon; use HiEvents\Helper\Currency; use HiEvents\Helper\DateHelper; @endphp
 @php /** @var \HiEvents\DomainObjects\OrderDomainObject $order */ @endphp
 @php /** @var \HiEvents\DomainObjects\EventDomainObject $event */ @endphp
@@ -64,7 +64,7 @@
 **{{ __('Session:') }}** {{ $occurrence->getLabel() }}
 @endif
 @php
-    // el lugar (nombre y dirección) también en la confirmación, como en el correo de la entrada.
+    // cambio 56f4cb: el lugar (nombre y dirección) también en la confirmación, como en el correo de la entrada.
     $utopiaLoc = $occurrence?->getEventLocation() ?? $event->getEventLocation();
     $utopiaVenue = ($utopiaLoc && $utopiaLoc->getType() === \HiEvents\DomainObjects\Enums\LocationType::IN_PERSON->name) ? $utopiaLoc->getLocation() : null;
     $utopiaLugar = '';

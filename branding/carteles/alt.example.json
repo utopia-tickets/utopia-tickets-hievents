@@ -1,0 +1,11 @@
+{
+ "_comentario": "EJEMPLO INVENTADO. El fichero de verdad es carteles/alt.json, junto a este, y no se publica: lleva datos de eventos reales. Mismo formato: por id de evento, «imagen» = path de la portada actual del evento (si la portada cambia, el texto deja de usarse), «alt» de 10 a 420 caracteres, «locale» del texto y «revisado» con quién lo revisó (vacío o «PENDIENTE…» = no se usa). Sin carteles/alt.json, la ficha del evento sale con «Portada del evento: <título>».",
+ "eventos": {
+  "1": {
+   "imagen": "event_cover/ejemplo-portada-1600x900-ABCDE.jpg",
+   "alt": "Cartel de Dúo Ejemplo & Amigos, gira 2027: los dos sonríen sobre fondo naranja. Viernes 5 de marzo, Ciudad.",
+   "locale": "es_ES",
+   "revisado": "Persona revisora, 1-ene-2027"
+  }
+ }
+}

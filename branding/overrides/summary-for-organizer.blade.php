@@ -1,4 +1,4 @@
-{{-- Utopia Tickets (nov-2026): importe en formato español. Original sha256 b0960d654918128f --}}
+{{-- cambio 2fa711 Utopia: importe en formato español. Original sha256 b0960d654918128f --}}
 @php use HiEvents\Helper\Currency @endphp
 @php $utopiaEs = str_starts_with(app()->getLocale(), 'es'); @endphp
 

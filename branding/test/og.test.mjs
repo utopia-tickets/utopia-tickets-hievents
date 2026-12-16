@@ -1,4 +1,4 @@
-// Imagen para compartir enlaces (OG) de las páginas propias de Utopia Tickets.
+// cambio c4f5c9 · Imagen para compartir enlaces (OG) de las páginas propias de Utopia Tickets.
 // Cada página propia (portada, ayuda, promotores, legales y 404; no las copias de legal/versiones/) declara og:image y
 // twitter:image absolutos a una imagen que existe en public/, con og:image:type, :width, :height y :alt que casan con
 // la imagen real: JPG opaco de 1200×630 y de menos de 300 KB.

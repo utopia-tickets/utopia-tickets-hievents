@@ -1,4 +1,4 @@
-/* Legales de Utopia Tickets. Misma paleta y letra que utopiabooking.com. */
+/* Legales de Utopia Tickets (borrador, cambio 2fa711). Misma paleta y letra que utopiabooking.com. */
 @font-face { font-family: "Chivo"; src: url("/utopia/fonts/chivo-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root { --ink: #000; --paper: #fff; --teal: #68C3B7; --teal-ink: #1F6F66; --orange: #FF6831; --surface: #F2F2F2; --grey: #C5C5C5; }
 * { box-sizing: border-box; }
@@ -26,12 +26,12 @@ th { background: var(--surface); font-weight: 800; }
 .rev { background: #FFF3EC; border-left: 4px solid var(--orange); padding: 2px 8px; }
 footer { border-top: 1px solid var(--grey); padding: 24px clamp(16px, 4vw, 48px); font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 footer a { color: var(--ink); }
-/* tablas que caben a 390 y región desplazable con foco visible */
+/* cambio fafb54 · QA r1: tablas que caben a 390 y región desplazable con foco visible */
 body.promo .tablewrap td { white-space: nowrap; }
 .tablewrap:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 @media (max-width: 480px) { th, td { padding: 8px 6px; } }
 
-/* páginas propias: navegación, ayuda, promotores y guía */
+/* cambio fafb54 · páginas propias: navegación, ayuda, promotores y guía (añadido tras la QA r3: faltaba este bloque) */
 .skip { position: absolute; left: -9999px; top: 0; background: var(--orange); color: var(--ink); padding: 8px 12px; font-weight: 800; z-index: 10; }
 .skip:focus { left: 8px; top: 8px; }
 .top { flex-wrap: wrap; }

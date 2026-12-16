@@ -1,4 +1,4 @@
-/* Utopia Tickets · correos. Se añade al final de themes/default.css; Laravel lo incrusta en línea.
+/* Utopia Tickets · correos (cambio 2fa711). Se añade al final de themes/default.css; Laravel lo incrusta en línea.
    Paleta de utopiabooking.com: tinta #000, papel #fff, turquesa #68C3B7 (acción), naranja #FF6831 (acento), gris #F2F2F2.
    Chivo no carga en la mayoría de clientes de correo: se pide y, si no está, cae a Helvetica/Arial. */
 body, body *:not(html):not(style):not(br):not(tr):not(code) {

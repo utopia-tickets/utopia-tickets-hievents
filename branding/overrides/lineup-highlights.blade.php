@@ -1,4 +1,4 @@
-{{-- Utopia Tickets (nov-2026): copia de la v2.2.0 con las horas del programa en 24 h si el idioma del correo es es («7:30 p. m.» → «19:30»). Original sha256 576e4ad086aa76a1 --}}
+{{-- cambio fafb54 Utopia: copia de la v2.2.0 con las horas del programa en 24 h si el idioma del correo es es («7:30 p. m.» → «19:30»). Original sha256 576e4ad086aa76a1 --}}
 @php /** @var \HiEvents\Services\Domain\Lineup\DTO\EmailLineupHighlightsDTO|null $lineup */ @endphp
 @php
     $utopiaEs = str_starts_with(app()->getLocale(), 'es');

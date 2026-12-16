@@ -7,7 +7,7 @@
 @php /** @see \HiEvents\Mail\Order\OrderRefunded */ @endphp
 
 @php $utopiaEs = str_starts_with(app()->getLocale(), 'es'); @endphp
-@php /* Utopia Tickets (nov-2026): el importe del reembolso salía como «EUR 20.00» (MoneyValue::__toString); en español, «20,00 €». */ @endphp
+@php /* Utopia (cambio 680c47): el importe del reembolso salía como «EUR 20.00» (MoneyValue::__toString); en español, «20,00 €». */ @endphp
 @php $utopiaRefund = $utopiaEs ? \HiEvents\Helper\Currency::format($refundAmount->toFloat(), $refundAmount->getMoney()->getCurrency()->getCurrencyCode(), 'es_ES') : $refundAmount; @endphp
 <x-mail::message>
 {{ __('Hello') }},

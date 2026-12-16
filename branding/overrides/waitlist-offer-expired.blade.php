@@ -1,4 +1,4 @@
-{{-- Utopia Tickets (nov-2026): copia de la v2.2.0 con la fecha de la sesión en español si el idioma del correo es es. Original sha256 ba7d76ea555f8721 --}}
+{{-- cambio fafb54 Utopia: copia de la v2.2.0 con la fecha de la sesión en español si el idioma del correo es es. Original sha256 ba7d76ea555f8721 --}}
 @php /** @var \HiEvents\DomainObjects\WaitlistEntryDomainObject $entry */ @endphp
 @php /** @var \HiEvents\DomainObjects\EventDomainObject $event */ @endphp
 @php /** @var ?string $productName */ @endphp

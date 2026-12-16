@@ -32,7 +32,7 @@ class Currency
 
     public static function format(float|int $amount, string $currencyCode, ?string $locale = null): string
     {
-        // Utopia Tickets (nov-2026): sin locale explícito, sigue el idioma de la app (APP_LOCALE=es → «59,50 €»), no en_US fijo.
+        // Utopia (cambio 680c47): sin locale explícito, sigue el idioma de la app (APP_LOCALE=es → «59,50 €»), no en_US fijo.
         $locale ??= str_starts_with((string) app()->getLocale(), 'es') ? 'es_ES' : 'en_US';
         $currencyCode = strtoupper($currencyCode);
         $formatter = new NumberFormatter($locale.'@currency='.$currencyCode, NumberFormatter::CURRENCY);

@@ -93,7 +93,7 @@ class CreateAccountAction extends BaseAuthAction
             );
         }
 
-        // Utopia Tickets (nov-2026): registro de la aceptación (qué versión y cuándo) y aviso a Utopia de la nueva alta.
+        // Utopia (cambio 1a8660): registro de la aceptación (qué versión y cuándo) y aviso a Utopia de la nueva alta.
         $this->utopiaRegistrarAlta($request, $accountData);
 
         try {
@@ -117,10 +117,10 @@ class CreateAccountAction extends BaseAuthAction
     }
 
     /**
-     * Utopia Tickets (nov-2026). Guarda en `utopia_aceptaciones` una fila por documento aceptado (condiciones para
+     * Utopia (cambio 1a8660). Guarda en `utopia_aceptaciones` una fila por documento aceptado (condiciones para
      * promotores y privacidad) con su versión y su huella sha256, la fecha, la IP y el navegador, y avisa por
-     * correo a la dirección de `UTOPIA_AVISO_ALTAS`. Nunca impide el alta: si algo falla queda en el log y el
-     * aviso dice «NO REGISTRADAS: revisar».
+     * correo a la dirección de `UTOPIA_AVISO_ALTAS`. Nunca impide el alta: si algo falla queda en el log y la
+     * revisión (`altas_promotores.py`) marca la cuenta como «sin aceptación registrada».
      */
     private function utopiaRegistrarAlta(CreateAccountRequest $request, $account): void
     {

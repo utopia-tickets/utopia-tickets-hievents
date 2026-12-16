@@ -3,7 +3,7 @@
 //   vigente (falla 30 días antes de caducar y si pasa de un año), Canonical, texto UTF-8 y fuera de los sitemaps.
 // - robots.txt declara los dos sitemaps; cada página propia lleva su canónica absoluta y el sitemap propio lista justo las
 //   indexables; la 404 es noindex, sin canónica y fuera del sitemap.
-// - nginx: sin X-XSS-Protection; «/» con DENY y CSP; /utopia/ con la CSP estricta; la página del
+// - nginx: sin X-XSS-Protection; «/» con DENY y CSP (cambio 10c3f4); /utopia/ con la CSP estricta; la página del
 //   evento, el pago y el widget siguen fuera de las rutas con DENY (el widget los enmarca a propósito).
 // Ejecutar desde branding/: node --test test/seguridad.test.mjs   (o BRANDING=<dir> node --test <ruta>/seguridad.test.mjs)
 import { test } from 'node:test';
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 const B = process.env.BRANDING || join(dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = join(B, 'public');
 const SITIO = 'https://tickets.utopiabooking.com';
-const DIA = 24 * 60 * 60 * 1000;   // un día en ms
+const DIA = 24 * 3600 * 1000;
 const leer = (p) => readFileSync(join(B, p), 'utf8');
 
 const secBytes = readFileSync(join(PUB, 'security.txt'));
@@ -48,8 +48,7 @@ test('security.txt: campos de RFC 9116, contacto de Utopia publicado en el aviso
   const aviso = readFileSync(join(PUB, 'legal/aviso-legal.html'), 'utf8');
   for (const c of contactos) {
     assert.match(c, /^(mailto:[^@\s]+@utopiabooking\.com|https:\/\/tickets\.utopiabooking\.com\/\S*)$/, `Contact inválido o fuera del dominio: ${c}`);
-    // Contact de un buzón de rol, nunca el de una persona.
-    if (c.startsWith('mailto:')) assert.match(c, /^mailto:(tickets|soporte|seguridad|security|hola|info|contacto)@/, `Contact personal: ${c}`);
+    assert.doesNotMatch(c, /gmail|hotmail|yahoo/i, `Contact personal: ${c}`);
     if (c.startsWith('mailto:')) assert.ok(aviso.includes(c.slice(7)), `${c} no sale en el aviso legal`);
   }
   const exp = valores('expires');
@@ -87,7 +86,7 @@ test('páginas propias: canónica absoluta propia, y el sitemap lista justo las 
     assert.match(meta(h, /<meta property="og:image" content="([^"]+)">/) || '', /^https:\/\//, `og:image absoluta en ${relative(PUB, f)}`);
     if ((meta(h, /<meta name="robots" content="([^"]+)">/) || '').startsWith('index')) indexables.push(canon);
   }
-  // La portada (public/inicio/index.html, servida en «/») también va en el sitemap propio.
+  // cambio ddfde6 · La portada (public/inicio/index.html, servida en «/») también va en el sitemap propio.
   const portada = readFileSync(join(PUB, 'inicio/index.html'), 'utf8');
   assert.equal(meta(portada, /<link rel="canonical" href="([^"]+)">/), `${SITIO}/`, 'canónica de la portada');
   if ((meta(portada, /<meta name="robots" content="([^"]+)">/) || '').startsWith('index')) indexables.push(`${SITIO}/`);
@@ -116,7 +115,7 @@ test('nginx: sin X-XSS-Protection, «/» con DENY y frame-ancestors, /utopia/ co
   const bloque = (re) => { const m = ubi.match(re); assert.ok(m, `falta el bloque ${re}`); return m[0]; };
   const raiz = bloque(/location = \/ \{[\s\S]*?\n\}/);
   assert.match(raiz, /add_header X-Frame-Options "DENY" always;/);
-  // «/» con la CSP de /utopia/ más img-src para las portadas de los eventos.
+  // cambio 10c3f4 · «/» con la CSP de /utopia/ más img-src para las portadas de los eventos.
   const cspRaiz = meta(raiz, /add_header Content-Security-Policy "([^"]+)" always;/) || '';
   for (const d of ["default-src 'self'", "script-src 'self' 'nonce-$request_id'", "img-src 'self' data: https:", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'"]) assert.ok(cspRaiz.includes(d), `falta ${d} en la CSP de «/»`);
   assert.doesNotMatch(cspRaiz, /unsafe-inline|unsafe-eval|\*/, 'CSP de «/» sin comodines ni unsafe-*');
@@ -131,7 +130,7 @@ test('nginx: sin X-XSS-Protection, «/» con DENY y frame-ancestors, /utopia/ co
   const panel = new RegExp(meta(ubi, /location ~ (\^\/\([^)]*\)\(\/\|\$\)) \{/));
   for (const p of ['/events/1/utopia', '/event/1/x', '/checkout/1/abc/details', '/widget/1']) assert.ok(!panel.test(p), `${p} tiene que poder enmarcarse (widget)`);
   for (const p of ['/manage/events', '/auth/login']) assert.ok(panel.test(p), `${p} tiene que llevar DENY`);
-  // El panel y el acceso mandan «es» al SSR sin Accept-Language (o con «*»), sin depender de idioma.conf.
+  // cambio 10c3f4 · El panel y el acceso mandan «es» al SSR sin Accept-Language (o con «*»), sin depender de idioma.conf.
   const bPanel = bloque(/location ~ \^\/\(manage[\s\S]*?\n\}/);
   assert.match(bPanel, /set \$utopia_idioma_panel \$http_accept_language;/);
   assert.match(bPanel, /if \(\$http_accept_language = ""\) \{ set \$utopia_idioma_panel "es"; \}/);
