@@ -120,3 +120,11 @@ Variables del `.env` que usa la marca: `APP_LOCALE`, `VITE_APP_LOGO_LIGHT/DARK`,
 - `nginx/ubicaciones.conf`, bloque 7: `X-Robots-Tag: noindex` solo en `/api` (la 301) y `/api/` («Utopia Tickets API is running»), que Google tenía indexada. Nivel `server` con una variable que solo se rellena para `^/api/*$`; en el resto queda vacía y nginx no manda la cabecera. El resto de `/api/*` no cambia.
 - Se aplica con `nginx -t` y `nginx -s reload`, sin recrear (la venta no se corta).
 - Comprobar: `curl -sI https://tickets.utopiabooking.com/api/ | grep -i x-robots` → `noindex`; `/`, `/api/public/events/<id>` y una ficha de evento, sin esa cabecera.
+
+## cambio ef5bf7 · Una entrada devuelta deja de valer en la puerta
+- **Modal «Reembolsar pedido»** (paso 8, `js-textos.json`, grupo de cambio ef5bf7): la casilla «Cancelar también el pedido» sale **marcada de serie** en el cliente (`index-DnBg0v3K.js`) y en el SSR (`index-5AZvR2TO.js`). Se puede desmarcar. Con ella marcada, Hi.Events cancela el pedido (`OrderCancelService`): los asistentes pasan a `CANCELLED` y el check-in los rechaza («la entrada está cancelada»). En v2.2.0 venía desmarcada y una devolución dejaba las entradas activas.
+- **Guarda del envío**: `cancel_order` solo va a `true` si el pedido no está ya cancelado. En un pedido cancelado la casilla no se ve, y sin la guarda el valor de serie haría que el manejador de Stripe volviera a cancelar (cantidades de producto y correo de cancelación por segunda vez).
+- **Textos** (`i18n/frontend-es.json`): «Cancelar también el pedido» y una descripción que dice qué pasa («Anula todas sus entradas: dejan de valer en la puerta y vuelven a la venta…»).
+- **Guía del promotor** (`paginas/contenido.py` → `public/promotores/guia.html`, «Devoluciones»): una línea junto a «pulsa Reembolsar».
+- Lo que esto **no** cubre: un reembolso hecho desde el panel de Stripe solo cambia `refund_status` y no anula nada, y Hi.Events no tiene manejador de contracargos. Para eso está el aviso diario de solo lectura (`tiquetera_devoluciones_activas.py`, fuera de la capa).
+- Si la imagen cambia, el paso avisa (`textos fijos del JS: … cambió`) y se rehace el grupo con las huellas nuevas; `test/reembolso-anula.test.mjs` prueba el grupo sobre fragmentos de v2.2.0.

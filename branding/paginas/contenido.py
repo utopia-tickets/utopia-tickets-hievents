@@ -511,6 +511,7 @@ GUIA = [
 </ol>'''),
     ('devoluciones', 'Devoluciones', '''<ul>
 <li>Desde <em>Pedidos</em>, abre el pedido y pulsa <em>Reembolsar</em>. Puedes devolver todo o una parte.</li>
+<li>Al reembolsar, deja marcada <em>Cancelar también el pedido</em> (sale marcada): así la entrada queda anulada y el escáner la rechaza en la puerta. Desmárcala solo si devuelves una parte y el resto de entradas debe seguir valiendo. Si la devolución se hizo desde Stripe y no desde el panel, la entrada sigue valiendo: avisa a Utopia para anularla.</li>
 <li>Si cancelas el evento, devuelve todos los pedidos, gastos incluidos, en 14 días como máximo.</li>
 <li>Si lo aplazas, cambias de recinto o de artista principal, devuelve todo a quien lo pida hasta 4 días después de la fecha del evento (y al menos durante 15 días desde tu aviso). Avisa a tus compradores desde el panel en cuanto lo sepas.</li>
 <li>La comisión de Utopia no se devuelve, ni Stripe devuelve la suya.</li>

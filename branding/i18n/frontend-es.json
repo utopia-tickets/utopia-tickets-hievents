@@ -66,5 +66,7 @@
  "VAT treatment for platform fees: EU VAT-registered businesses can use the reverse charge mechanism (0% - Article 196 of VAT Directive 2006/112/EC). Non-VAT registered businesses are charged Irish VAT at 23%.": "IVA de la comisión de la plataforma: las empresas españolas pagan el IVA del 21 %. Las de otros países de la UE con NIF-IVA válido usan la inversión del sujeto pasivo (0 %, artículo 196 de la Directiva 2006/112/CE); las que no lo tienen pagan el 21 %.",
  "Enter your VAT number including the country code, without spaces (e.g., IE1234567A, DE123456789)": "Escribe tu NIF-IVA con el código del país y sin espacios (por ejemplo, ESB12345678 o FR12345678901)",
  "_comentario_1a8660": "cambio 1a8660: el pie del registro (y del acceso) ya no enlaza a las condiciones de compra; da la primera capa de privacidad del promotor. La aceptación de las condiciones para promotores va en la casilla obligatoria (overrides/js-textos.json, grupo 4).",
- "By continuing you agree to our <0>Terms of Service</0> and <1>Privacy Policy</1>.": "Utopia Booking S.L. trata tus datos para gestionar tu cuenta y el contrato de promotor. Tienes tus derechos y toda la información en la <1>política de privacidad</1>."
+ "By continuing you agree to our <0>Terms of Service</0> and <1>Privacy Policy</1>.": "Utopia Booking S.L. trata tus datos para gestionar tu cuenta y el contrato de promotor. Tienes tus derechos y toda la información en la <1>política de privacidad</1>.",
+ "Also cancel this order": "Cancelar también el pedido",
+ "Cancel all products and release them back to the pool": "Anula todas sus entradas: dejan de valer en la puerta y vuelven a la venta. Desmárcala solo si devuelves una parte y el comprador sigue yendo."
 }

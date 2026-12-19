@@ -795,6 +795,43 @@
      ]
     }
    ]
+  },
+  {
+   "nombre": "cambio ef5bf7 · modal «Reembolsar pedido»: la casilla «Cancelar también el pedido» sale marcada de serie (una entrada devuelta queda anulada y el escáner la rechaza; se puede desmarcar) y el envío no pide cancelar un pedido que ya está cancelado",
+   "ficheros": [
+    {
+     "ruta": "frontend/dist/client/assets/index-DnBg0v3K.js",
+     "sha256": "9d5a9158ca73593a56b67e9162b6353b93b13089e61ea94f50d7afd8b6ee768a",
+     "cambios": [
+      [
+       "notify_buyer:!1,cancel_order:!1}",
+       "notify_buyer:!1,cancel_order:!0}",
+       1
+      ],
+      [
+       "cancel_order:o.cancel_order}",
+       "cancel_order:o.cancel_order&&i.status!==\"CANCELLED\"}",
+       1
+      ]
+     ]
+    },
+    {
+     "ruta": "frontend/dist/server/assets/index-5AZvR2TO.js",
+     "sha256": "07e2a0aa4f506dcdf2f6688f42ae59cac8d004848d27757aa7ced3add63c561d",
+     "cambios": [
+      [
+       "notify_buyer: false,\n      cancel_order: false\n",
+       "notify_buyer: false,\n      cancel_order: true\n",
+       1
+      ],
+      [
+       "      cancel_order: values.cancel_order\n    }",
+       "      cancel_order: values.cancel_order && order.status !== \"CANCELLED\"\n    }",
+       1
+      ]
+     ]
+    }
+   ]
   }
  ],
  "_comentario_1a8660": "cambio 1a8660: el grupo 4 añade en el registro (cliente y SSR) la casilla obligatoria «He leído y acepto las condiciones para promotores y la política de privacidad», que se envía como utopia_acepta_condiciones; el backend (overrides/CreateAccountRequest.php) la exige.",
@@ -805,5 +842,6 @@
  "_comentario_10c3f4": "cambio 10c3f4 (H3 de cambio c0adde): la CSP con nonce de server.js también en /auth/* (acceso, alta, contraseña olvidada, invitación), con frame-ancestors 'none'. Misma política que las páginas públicas; Turnstile del alta ya está en script-src y frame-src.",
  "_comentario_e23e02": "cambio e23e02 (R4 del barrido cambio 7d0d08): los 4 campos del comprador del pago (nombre, apellido, correo y confirmación) llevan aria-required (el asterisco solo era visual) en el cliente y el SSR, junto al autocomplete; y server.js manda UNA sola Content-Security-Policy en /auth/* y en las vistas previas (antes eran dos: la «frame-ancestors 'self'» de Hi.Events y la nuestra con nonce).",
  "_comentario_eaede4": "cambio eaede4: entry.server.js lleva 7 cambios más: handle.styles en la ruta /auth y en sus 6 pantallas (clave del manifiesto de Vite), como upstream hace con PublicEvent. Así el SSR de /auth/* trae su CSS y el formulario no salta al cargar (CLS 0,50 → 0 en escritorio). Al cambiar de imagen: si upstream ya pone handle en esas rutas, quitar estos 7; si cambia una clave, mirar .vite/manifest.json.",
- "_comentario_989f15": "cambio 989f15 (WEB-4 de cambio 7101cc): la ficha del evento en el SSR (index-BFzkTHa0.js, grupo de la OG por defecto) declara og:image:alt, twitter:image:alt y og:locale. El texto lo pone _utopiaCartelOg: el revisado por una persona en carteles/alt.json (por id de evento; solo si «imagen» es la ruta de la portada actual, para que un cartel nuevo no herede la descripción del viejo; con «revisado» por una persona y no «PENDIENTE…»; 10 a 420 caracteres, el tope de X), si no «Portada del evento: <título>», y sin portada el mismo alt que la portada del sitio (la imagen OG genérica). og:locale es el idioma de ese texto (es_ES salvo que el fichero diga otro). Solo el HTML del servidor: el cliente no lo repite. Al cambiar la portada de un evento (skill hievents-portada-evento), poner su texto nuevo en carteles/alt.json; el fichero se lee en cada petición, sin reiniciar."
+ "_comentario_989f15": "cambio 989f15 (WEB-4 de cambio 7101cc): la ficha del evento en el SSR (index-BFzkTHa0.js, grupo de la OG por defecto) declara og:image:alt, twitter:image:alt y og:locale. El texto lo pone _utopiaCartelOg: el revisado por una persona en carteles/alt.json (por id de evento; solo si «imagen» es la ruta de la portada actual, para que un cartel nuevo no herede la descripción del viejo; con «revisado» por una persona y no «PENDIENTE…»; 10 a 420 caracteres, el tope de X), si no «Portada del evento: <título>», y sin portada el mismo alt que la portada del sitio (la imagen OG genérica). og:locale es el idioma de ese texto (es_ES salvo que el fichero diga otro). Solo el HTML del servidor: el cliente no lo repite. Al cambiar la portada de un evento (skill hievents-portada-evento), poner su texto nuevo en carteles/alt.json; el fichero se lee en cada petición, sin reiniciar.",
+ "_comentario_ef5bf7": "cambio ef5bf7 (19-dic-2026; decisión aae3ca): en Hi.Events v2.2.0 la casilla «Also cancel this order» del modal de reembolso viene desmarcada (initialValues.cancel_order: false) y, si no se marca, las entradas devueltas siguen activas y pasan en la puerta. Se marca de serie en el cliente y en el SSR. El envío lleva «&& estado !== CANCELLED» porque en un pedido ya cancelado la casilla no se ve y el valor de serie haría que RefundOrderHandler (Stripe) volviera a llamar a OrderCancelService (cantidades de producto y correo de cancelación por segunda vez). Si la imagen cambia, el paso avisa y se deja el de la imagen."
 }
