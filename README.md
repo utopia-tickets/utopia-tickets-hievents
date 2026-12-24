@@ -1,64 +1,80 @@
-# Utopia Tickets · capa de marca sobre Hi.Events
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="logo/utopia-tickets-negativo.svg">
+    <img src="logo/utopia-tickets-positivo.svg" alt="Utopia Tickets" width="300">
+  </picture>
+</p>
 
-**Utopia Tickets** es la tiquetera de Utopia Booking. Usa **[Hi.Events](https://hi.events)** (AGPL-3.0) **sin fork**: la imagen oficial no se toca, y en cada arranque se le superponen el logotipo, los colores, la tipografía Chivo, los textos en español, las plantillas de correo y de entrada, el alta de promotores con aceptación de las condiciones, y las páginas legales, de ayuda y para promotores.
+# Utopia Tickets
 
-Este repositorio tiene **todo lo que se modifica de Hi.Events**, es decir, el «código fuente correspondiente» que la AGPL §13 obliga a ofrecer a quien use la tiquetera, además de una receta de instalación sin secretos.
+A ticketing platform for concerts and events in Spain, live at **[tickets.utopiabooking.com](https://tickets.utopiabooking.com)**. It runs on [Hi.Events](https://hi.events), the open-source ticketing system, and this repository holds everything we change in it.
 
-## Base
+*[Léelo en español](README.es.md)*
+
+## Customised without a fork
+
+We don't maintain a fork of Hi.Events. The original image stays as it is, and a layer is applied on top every time the container starts:
+
+- **It always starts from the originals.** `branding/patch.mjs` runs 10 idempotent steps against untouched copies of the image's files, so a restart never stacks changes.
+- **It won't overwrite what it doesn't recognise.** Each replaced PHP or Blade file is tied to the SHA-256 of the original it was written for. If a new Hi.Events version changes that file, the step is skipped and logged, and the upstream file stays.
+- **It doesn't block the start.** If the layer fails, the app starts with its original look and the log says why.
+
+Updating Hi.Events then comes down to reading the warnings and reviewing those files.
+
+## What the layer adds
+
+- Spanish throughout: interface, emails, tickets, dates and prices.
+- Our own brand, home page, 404 page, legal pages, help and promoter guides.
+- Promoter sign-up that records which version of the terms was accepted.
+- Content Security Policy with nonces, security headers and long-lived caching for static files.
+- Event data for search engines, share images and descriptions.
+- Delivery receipts for ticket emails, through Brevo.
+
+Fixes that are useful to everyone go upstream: Hi.Events merged our security update in [#1525](https://github.com/HiEventsDev/Hi.Events/pull/1525).
+
+## What's inside
+
+| Folder | Contents |
+|---|---|
+| `branding/` | The layer: `patch.mjs`, styles, fonts, email theme, nginx rules and static pages |
+| `branding/overrides/` | Modified Hi.Events files, with the original hashes in `manifest.json` |
+| `branding/i18n/` | Spanish translations for the frontend and the backend |
+| `branding/paginas/` | Generator for the legal, help and promoter pages |
+| `branding/test/` | Tests for the layer |
+| `logo/` | Logo files and usage rules |
+| `receta/` | Install recipe: `docker-compose.yml`, `env.template` (placeholders only) and `setup.sh` |
+
+Code comments and the detailed notes in [`branding/README.md`](branding/README.md) are in Spanish.
+
+## Install
+
+You need Docker, a domain, and a TLS proxy or tunnel in front of the app.
+
+1. Put `receta/docker-compose.yml`, `receta/env.template`, `receta/setup.sh` and the `branding/` folder in the same directory.
+2. In `env.template`, replace `tickets.example.com` with your domain and review the email, Stripe and `UTOPIA_AVISO_ALTAS` settings.
+3. Run `sh setup.sh`. It creates `.env` with new secrets and starts the containers. The app listens on `127.0.0.1:8080`.
+4. Check the layer with `docker compose logs all-in-one | grep utopia-branding`. The last line should be `fin: 10 OK, 0 con aviso`.
+
+## Tests
+
+```sh
+node --test branding/test/*.test.mjs
+```
+
+They need Node.js and Python 3. Outside the container, the four that check files from the Hi.Events image are skipped.
+
+## Base version
 
 | | |
 |---|---|
-| Imagen | `daveearley/hi.events-all-in-one:v2.2.0` |
+| Image | `daveearley/hi.events-all-in-one:v2.2.0` |
 | Digest | `sha256:435728539250541d69f4161804056aeb52e5b9d99ecd44960f7a1a2fb44e3b74` |
-| Código de Hi.Events | https://github.com/HiEventsDev/hi.events (etiqueta `v2.2.0`) |
+| Hi.Events source | [HiEventsDev/hi.events](https://github.com/HiEventsDev/hi.events), tag `v2.2.0` |
 
-## Contenido
+Our own server uses an image built from that one, with newer releases of third-party packages (among them Laravel, Symfony, Guzzle, nginx, OpenSSL and Node.js) while we wait for the next Hi.Events release. `main` can be slightly ahead of the live site while a change is being tested.
 
-| Carpeta | Qué es |
-|---|---|
-| `branding/` | La capa de marca. `patch.mjs` se ejecuta en cada arranque desde `/etc/entrypoint.d/` y siempre parte de las copias originales de la imagen. Hace 10 pasos idempotentes: `index.html`, iconos, catálogo `es` del frontend, `lang/es.json`, tema de correo, plantillas Blade y PHP (con guarda `sha256`), `APP_LOCALE`, textos fijos del JavaScript, versiones contra la caché y cabeceras de nginx. `public/` se sirve en `/utopia/…` (CSS, Chivo, logotipos, favicon, logo del correo, legales, ayuda y promotores). Detalle y mantenimiento en `branding/README.md` |
-| `branding/overrides/` | Ficheros de Hi.Events modificados: fechas e importes en español, el pie de los correos, el contacto del evento en los correos al comprador, el alta de promotores con aceptación de las condiciones y una migración propia (`utopia_aceptaciones`). Solo se aplican si el original coincide con el `sha256` de `manifest.json` |
-| `branding/i18n/` | Traducciones corregidas del frontend (por `msgid`) y del backend (`es.json`) |
-| `branding/paginas/` | Generador de las páginas legales, de ayuda y para promotores de `branding/public/` |
-| `logo/` | Logotipo «Utopia Tickets» apilado (principal) y en línea, en positivo, negativo y monocromo (SVG y PNG), favicon, logo del correo, hoja de medidas y **regla de uso** (`logo/REGLA-DE-USO.md`) |
-| `receta/` | `docker-compose.yml` con los tres montajes de la marca, `env.template` (solo marcadores, **ninguna clave**) y `setup.sh`, que genera los secretos y arranca |
+## Licence
 
-## Cómo se instala
+AGPL-3.0, the same as Hi.Events (see `LICENSE`). This is a **modified version of Hi.Events** `v2.2.0`: Hi.Events is © Hi.Events Ltd, and the modifications, made since November 2026, are © 2026 UTOPIA BOOKING S.L. The git history gives the date of each change, and the modified files are in `branding/overrides/`.
 
-1. En una carpeta del servidor pon `receta/docker-compose.yml`, `receta/env.template`, `receta/setup.sh` y la carpeta `branding/`.
-2. En `env.template`, cambia `tickets.example.com` por tu dominio público y revisa el correo, Stripe y `UTOPIA_AVISO_ALTAS`.
-3. Ejecuta `sh setup.sh`: crea `.env` con secretos nuevos y arranca con `docker compose up -d`. La app escucha en `127.0.0.1:8080`; delante va tu proxy TLS o tu túnel.
-4. Comprueba `docker compose logs all-in-one | grep utopia-branding`. Tiene que acabar en `fin: 10 OK, 0 con aviso`.
-5. Al actualizar la imagen, sigue `branding/README.md`, «Al actualizar la imagen de Hi.Events».
-
-El compose monta:
-- `./branding:/branding:ro`
-- `./branding/99-utopia-branding.sh:/etc/entrypoint.d/99-utopia-branding.sh:ro`
-- `./branding/public:/app/frontend/dist/client/utopia:ro`
-
-Las variables de la marca son `APP_LOCALE`, `VITE_APP_LOGO_LIGHT/DARK`, `VITE_APP_FAVICON`, `VITE_APP_PRIMARY_COLOR`, `VITE_APP_SECONDARY_COLOR`, `VITE_TOS_URL`, `VITE_PRIVACY_URL`, `VITE_DEFAULT_IMAGE_URL`, `APP_EMAIL_LOGO_URL`, `UTOPIA_AVISO_ALTAS` y `UTOPIA_LEGAL_VERSIONES`.
-
-## Logotipo: regla de uso (resumen)
-
-- **Apilado («utopia» y debajo «TICKETS») = principal**: página del evento, entrada, correos, portadas, carteles y redes. Copia las proporciones del original de Utopia Booking: mayúscula al 0,5015 de la altura x, interlineado de base a base al 0,8237 de la altura x y centrado óptico de −7,4 u.
-- **En línea**: solo en la cabecera estrecha de la app, el panel del organizador y la barra del móvil.
-- Un solo nombre, «Utopia Tickets». Positivo sobre claro y negativo sobre oscuro. La estrella siempre va en #68C3B7.
-
-## Aviso de Hi.Events
-
-El aviso exigido por Hi.Events (AGPL §7(b)) sigue visible y legible en la web, la entrada y los correos: **«Powered by Utopia Tickets based on Hi.Events»**, con el enlace a https://hi.events. Esta es la fórmula que permite el propio aviso del código para versiones modificadas. Quitarlo requiere licencia comercial (https://hi.events/licensing).
-
-## Avisos
-
-- Los legales de `branding/public/legal/` son los publicados (versión de `legal/versiones.json`). Se editan en `branding/paginas/contenido.py` y se regeneran con `gen_paginas.py`; no se borra nunca una copia de `legal/versiones/` que alguien haya aceptado.
-- Ni secretos ni datos de compradores: las claves van en el `.env` del servidor, que no está en este repositorio.
-
-## Modificaciones (AGPL §5)
-
-Este repositorio es una **versión modificada de Hi.Events** (`v2.2.0`). Las modificaciones son de **UTOPIA BOOKING S.L.**, desde noviembre de 2026, y se publican con la misma licencia AGPL-3.0. Cada fichero de Hi.Events cambiado está en `branding/overrides/` con un comentario «Utopia Tickets (nov-2026)» que explica qué cambia, y el historial de git da la fecha de cada cambio. Los ficheros nuevos (`branding/`, `receta/`, `logo/`) son obra de Utopia Booking.
-
-La rama `main` es el código que usa la tiquetera de `tickets.utopiabooking.com`. Puede ir algo por delante de lo desplegado mientras se prueba un cambio.
-
-## Licencia
-
-AGPL-3.0, la misma que Hi.Events (`LICENSE`). Hi.Events es © Hi.Events Ltd. Las modificaciones son © 2026 UTOPIA BOOKING S.L. La tipografía Chivo va con su licencia OFL (`branding/public/fonts/OFL-Chivo.txt`).
+The notice required by Hi.Events under AGPL §7(b), "Powered by Utopia Tickets based on Hi.Events", stays visible on the website, tickets and emails with its link to [hi.events](https://hi.events). Removing it requires a [commercial licence](https://hi.events/licensing). The Chivo typeface is under the OFL (`branding/public/fonts/OFL-Chivo.txt`).
