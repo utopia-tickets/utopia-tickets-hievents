@@ -13,9 +13,9 @@ A ticketing platform for concerts and events in Spain, live at **[tickets.utopia
 
 ## Customised without a fork
 
-We don't maintain a fork of Hi.Events. The original image stays as it is, and a layer is applied on top every time the container starts:
+We don't maintain a fork of Hi.Events. Its code stays in the image as released, and a layer is applied on top every time the container starts:
 
-- **It always starts from the originals.** `branding/patch.mjs` runs 10 idempotent steps against untouched copies of the image's files, so a restart never stacks changes.
+- **It always starts from the originals.** `branding/patch.mjs` runs 11 idempotent steps against untouched copies of the image's files, so a restart never stacks changes.
 - **It won't overwrite what it doesn't recognise.** Each replaced PHP or Blade file is tied to the SHA-256 of the original it was written for. If a new Hi.Events version changes that file, the step is skipped and logged, and the upstream file stays.
 - **It doesn't block the start.** If the layer fails, the app starts with its original look and the log says why.
 
@@ -43,6 +43,7 @@ Fixes that are useful to everyone go upstream: Hi.Events merged our security upd
 | `branding/test/` | Tests for the layer |
 | `logo/` | Logo files and usage rules |
 | `receta/` | Install recipe: `docker-compose.yml`, `env.template` (placeholders only) and `setup.sh` |
+| `receta/imagen/` | Recipe for the image our server runs: `Dockerfile` and `composer.lock.patch` |
 
 Code comments and the detailed notes in [`branding/README.md`](branding/README.md) are in Spanish.
 
@@ -52,8 +53,9 @@ You need Docker, a domain, and a TLS proxy or tunnel in front of the app.
 
 1. Put `receta/docker-compose.yml`, `receta/env.template`, `receta/setup.sh` and the `branding/` folder in the same directory.
 2. In `env.template`, replace `tickets.example.com` with your domain and review the email, Stripe and `UTOPIA_AVISO_ALTAS` settings.
-3. Run `sh setup.sh`. It creates `.env` with new secrets and starts the containers. The app listens on `127.0.0.1:8080`.
-4. Check the layer with `docker compose logs all-in-one | grep utopia-branding`. The last line should be `fin: 10 OK, 0 con aviso`.
+3. Choose the image in `docker-compose.yml`. Option 1, already set, is the official one. Option 2 is ours: copy `receta/imagen/` to the same directory too and swap the commented lines.
+4. Run `sh setup.sh`. It creates `.env` with new secrets, builds the image if you chose option 2, and starts the containers. The app listens on `127.0.0.1:8080`.
+5. Check the layer with `docker compose logs all-in-one | grep utopia-branding`. The last line should be `fin: 11 OK, 0 con aviso`.
 
 ## Tests
 
@@ -71,7 +73,23 @@ They need Node.js and Python 3. Outside the container, the four that check files
 | Digest | `sha256:435728539250541d69f4161804056aeb52e5b9d99ecd44960f7a1a2fb44e3b74` |
 | Hi.Events source | [HiEventsDev/hi.events](https://github.com/HiEventsDev/hi.events), tag `v2.2.0` |
 
-Our own server uses an image built from that one, with newer releases of third-party packages (among them Laravel, Symfony, Guzzle, nginx, OpenSSL and Node.js) while we wait for the next Hi.Events release. `main` can be slightly ahead of the live site while a change is being tested.
+### The image our server runs
+
+Our server doesn't run the official image directly. It runs `v2.2.0-p4`, built from it with the recipe in `receta/imagen/`. The Hi.Events code is the same; what changes is newer releases of third-party packages while we wait for the next Hi.Events release:
+
+- **Backend:** 50 of its 140 Composer packages, among them Laravel 13.47.0, Symfony 7.4.27, Guzzle 7.19.0, Carbon 3.15.2, email-validator 4.0.7 and html5 2.15.1.
+- **Node.js web server:** Axios 1.22.0 and follow-redirects 1.16.2.
+- **System:** PHP 8.5.14, nginx 1.30.9, OpenSSL 3.5.10, Node.js 24.24.0, Python 3.14.11, libxml2 and BusyBox.
+
+To build it, on linux/amd64:
+
+```sh
+docker build -t utopia-tickets-hievents:v2.2.0-p4 receta/imagen
+```
+
+The build stops if a pinned package isn't the expected version. The `composer.lock` comes from the official image: the build drops the package authors' contact details, which Composer doesn't need to install, applies `composer.lock.patch` and checks the result by SHA-256. Alpine only keeps the latest revision of each package, so a pinned version may need updating if you build later.
+
+`main` can be slightly ahead of the live site while a change is being tested.
 
 ## Licence
 

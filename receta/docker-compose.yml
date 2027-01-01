@@ -1,10 +1,16 @@
 # Utopia Tickets: Hi.Events v2.2.0 con la capa de marca de branding/ (sin fork).
-# Pon en la misma carpeta este fichero, .env (a partir de env.template) y branding/.
+# Pon en la misma carpeta este fichero, .env (a partir de env.template) y branding/. Con la opción 2, también imagen/.
 # La app escucha solo en 127.0.0.1:8080: delante va el proxy TLS o el túnel que uses para el dominio público.
 name: hievents
 services:
   all-in-one:
+    # Opción 1 (la que viene puesta): la imagen oficial de Hi.Events, fijada por su huella.
     image: daveearley/hi.events-all-in-one:v2.2.0@sha256:435728539250541d69f4161804056aeb52e5b9d99ecd44960f7a1a2fb44e3b74
+    # Opción 2: nuestra imagen, la oficial con paquetes de terceros más nuevos. Se construye en tu máquina (linux/amd64)
+    # con imagen/Dockerfile. Comenta la línea «image» de arriba y quita la almohadilla a estas tres:
+    # image: utopia-tickets-hievents:v2.2.0-p4
+    # build: ./imagen
+    # pull_policy: build
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:80"
